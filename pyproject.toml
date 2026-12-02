@@ -1,0 +1,18 @@
+[project]
+name = "traceforge"
+version = "1.0.0"
+description = "TraceForge: evidence-bound annotation and QA generation over domain-agnostic traces"
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2.7",
+    "openpyxl>=3.1",
+]
+
+[project.optional-dependencies]
+# Claude models (--provider claude); OpenAI, Ollama and local servers need no extra package
+claude = ["anthropic"]
+dev = ["pytest>=8", "anthropic"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

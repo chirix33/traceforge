@@ -1,0 +1,36 @@
+{
+ "records": {
+  "table": "labels",
+  "id": ""
+ },
+ "episodes": {
+  "key": "doc",
+  "time_model": "ordinal",
+  "split": "split",
+  "document": "doc"
+ },
+ "events": [
+  {
+   "each": "",
+   "id": "first",
+   "type": "first"
+  },
+  {
+   "each": "",
+   "id": "second",
+   "type": "second"
+  }
+ ],
+ "relations": [
+  {
+   "each": "",
+   "source": "first",
+   "target": "second",
+   "label": "rel",
+   "meaning": {
+    "BEFORE": "before",
+    "DURING": "overlap"
+   }
+  }
+ ]
+}

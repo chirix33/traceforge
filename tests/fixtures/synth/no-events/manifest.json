@@ -1,0 +1,12 @@
+{
+ "manifest_version": "1",
+ "dataset_id": "no-events",
+ "domain": "other",
+ "tables": [
+  {
+   "id": "series",
+   "path": "series.jsonl"
+  }
+ ],
+ "adapter": "plan:reading_plan.json"
+}

@@ -1,0 +1,85 @@
+{
+ "records": {
+  "table": "log",
+  "id": ""
+ },
+ "episodes": {
+  "key": "run",
+  "time_model": "continuous",
+  "time_unit": "s",
+  "split": "split"
+ },
+ "entities": [
+  {
+   "each": "",
+   "id": {
+    "const": "tank"
+   },
+   "kind": {
+    "const": "tank"
+   }
+  }
+ ],
+ "steps": [
+  {
+   "each": "",
+   "id": "t_s",
+   "t": "t_s"
+  }
+ ],
+ "observations": [
+  {
+   "each": "",
+   "entity": {
+    "const": "tank"
+   },
+   "quantity": {
+    "const": "temperature"
+   },
+   "value": "temp_c",
+   "unit": {
+    "const": "C"
+   },
+   "step": "t_s"
+  },
+  {
+   "each": "",
+   "entity": {
+    "const": "tank"
+   },
+   "quantity": {
+    "const": "pressure"
+   },
+   "value": "pressure_kpa",
+   "unit": {
+    "const": "kPa"
+   },
+   "step": "t_s"
+  }
+ ],
+ "events": [
+  {
+   "each": "",
+   "id": {
+    "path": "valve",
+    "pattern": "(open)"
+   },
+   "type": {
+    "path": "valve",
+    "pattern": "(open)",
+    "map": {
+     "open": "valve_open"
+    }
+   },
+   "role": {
+    "const": "intervention"
+   },
+   "entities": [
+    {
+     "const": "tank"
+    }
+   ],
+   "step": "t_s"
+  }
+ ]
+}

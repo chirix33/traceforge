@@ -1,0 +1,1 @@
+At 09:00 the operator noticed a leak. Shortly after, the alarm sounded. The valve was then closed and the pump stopped.

@@ -1,0 +1,12 @@
+{
+ "manifest_version": "1",
+ "dataset_id": "tidy-long",
+ "domain": "other",
+ "tables": [
+  {
+   "id": "tidy",
+   "path": "tidy.jsonl"
+  }
+ ],
+ "adapter": "plan:reading_plan.json"
+}

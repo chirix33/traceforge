@@ -1,0 +1,18 @@
+{
+ "manifest_version": "1",
+ "dataset_id": "text-docs",
+ "domain": "other",
+ "tables": [
+  {
+   "id": "labels",
+   "path": "labels.csv"
+  }
+ ],
+ "documents": [
+  {
+   "path": "docs",
+   "pattern": "*.txt"
+  }
+ ],
+ "adapter": "plan:reading_plan.json"
+}

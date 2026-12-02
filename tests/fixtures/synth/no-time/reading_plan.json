@@ -1,0 +1,49 @@
+{
+ "records": {
+  "table": "parts",
+  "id": "part"
+ },
+ "episodes": {
+  "key": null,
+  "time_model": "ordinal"
+ },
+ "entities": [
+  {
+   "each": "",
+   "id": "part",
+   "kind": {
+    "const": "part"
+   }
+  }
+ ],
+ "observations": [
+  {
+   "each": "",
+   "entity": "part",
+   "quantity": {
+    "const": "mass"
+   },
+   "value": "mass_kg",
+   "unit": {
+    "const": "kg"
+   }
+  },
+  {
+   "each": "",
+   "entity": "part",
+   "quantity": {
+    "const": "material"
+   },
+   "value": "material"
+  }
+ ],
+ "outcomes": [
+  {
+   "each": "",
+   "name": {
+    "const": "grade"
+   },
+   "value": "grade"
+  }
+ ]
+}

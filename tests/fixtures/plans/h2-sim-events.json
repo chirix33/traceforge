@@ -1,0 +1,47 @@
+{
+ "records": {"table": "runs", "id": "run_id", "join": [{"table": "scenes", "on": "run_id"}]},
+ "episodes": {
+  "key": null,
+  "time_model": "timestamped",
+  "split": "split",
+  "context": {"task": "task", "grip": "grip", "objects": "objects"}
+ },
+ "entities": [
+  {"each": "/log/*", "id": "actor", "kind": "actor_kind"},
+  {"each": "/log/*", "id": "object", "kind": "object_kind"},
+  {"each": "/log/*", "id": "entity", "kind": "entity_kind"}
+ ],
+ "steps": [
+  {"each": "/log/*", "id": "step", "timestamp": "time"},
+  {"each": "/log/*", "id": "end_step", "timestamp": "end_time"}
+ ],
+ "observations": [
+  {"each": "/log/*", "entity": "entity", "quantity": "quantity", "value": "value", "unit": "unit", "step": "step"}
+ ],
+ "events": [
+  {"each": "/log/*", "id": "event", "type": "type", "entities": ["actor", "object"],
+   "step": "step", "end_step": "end_step"},
+  {"each": "/log/*", "id": "intervention", "type": "intervention_type",
+   "role": {"const": "intervention"}, "entities": ["actor"], "step": "step", "end_step": "end_step", "scheduled": true}
+ ],
+ "outcomes": [
+  {"each": "", "name": {"const": "objects_in_target_bin"}, "value": "objects_in_target_bin"},
+  {"each": "", "name": {"const": "result"}, "value": "result"}
+ ],
+ "variants": {"table": "variants", "alternative": "alternative", "of": "of", "omitted": "omitted"},
+ "ignored": {
+  "/scenario": "names the scenario a run and its re-run share; re-runs are declared in the variants table",
+  "/started_at": "the clock time the run began; every log row carries its own time",
+  "/log/*/row": "whether a row is an event or a reading; the rules tell them apart by their fields",
+  "/seed": "the simulator seed, for reproduction only",
+  "/push_arm": "repeats the scheduled push event in the log",
+  "/push_at_s": "repeats the scheduled push event in the log",
+  "/right_object": "repeats the log's events",
+  "/right_bin": "the target bin, repeated by the outcome",
+  "/right_delay_s": "repeats the log's event times",
+  "/left_object": "repeats the log's events",
+  "/left_bin": "the target bin, repeated by the outcome",
+  "/left_delay_s": "repeats the log's event times",
+  "/duration_s": "repeats the log's last time"
+ }
+}

@@ -1,0 +1,70 @@
+{
+ "records": {
+  "table": "runs",
+  "id": "id"
+ },
+ "episodes": {
+  "key": null,
+  "time_model": "continuous",
+  "time_unit": "s",
+  "split": "split"
+ },
+ "entities": [
+  {
+   "each": "",
+   "id": {
+    "const": "room"
+   },
+   "kind": {
+    "const": "room"
+   }
+  }
+ ],
+ "steps": [
+  {
+   "each": "/series/*",
+   "id": "t",
+   "t": "t"
+  }
+ ],
+ "observations": [
+  {
+   "each": "/series/*",
+   "entity": {
+    "const": "room"
+   },
+   "quantity": {
+    "const": "temperature"
+   },
+   "value": "temp",
+   "unit": {
+    "const": "C"
+   },
+   "step": "t"
+  }
+ ],
+ "events": [
+  {
+   "each": "/events/*",
+   "id": "eid",
+   "type": "type",
+   "role": {
+    "const": "intervention"
+   },
+   "scheduled": true,
+   "t_start": "t",
+   "step": "t",
+   "entities": [
+    {
+     "const": "room"
+    }
+   ]
+  }
+ ],
+ "variants": {
+  "table": "variants",
+  "alternative": "alt",
+  "of": "base",
+  "omitted": "omitted"
+ }
+}

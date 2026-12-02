@@ -1,0 +1,91 @@
+run_id,patient_id,run_kind,replay_of,omitted_event_id,sensor,sensor_seed,pump,start_time,duration_min,observed_until_min,basal_U_per_h,flags
+adolescent001-base,adolescent#001,base,,,Dexcom,1000,Insulet,2026-01-01T00:00:00,2880,2100,0.836,
+adolescent001-no-meal,adolescent#001,no-meal,adolescent001-base,meal-d2-lunch,Dexcom,1000,Insulet,2026-01-01T00:00:00,2880,2100,0.836,
+adolescent001-no-bolus,adolescent#001,no-bolus,adolescent001-base,bolus-d2-lunch,Dexcom,1000,Insulet,2026-01-01T00:00:00,2880,2100,0.836,
+adolescent002-base,adolescent#002,base,,,Dexcom,1001,Insulet,2026-01-01T00:00:00,2880,2100,0.918,
+adolescent002-no-meal,adolescent#002,no-meal,adolescent002-base,meal-d2-lunch,Dexcom,1001,Insulet,2026-01-01T00:00:00,2880,2100,0.918,"interstitial glucose falls to 23.0 mg/dL (below 40); the model has no glucagon, so lows this deep are less believable | 62 sensor readings sit at the sensor's limit (39 or 600 mg/dL)"
+adolescent002-no-bolus,adolescent#002,no-bolus,adolescent002-base,bolus-d2-lunch,Dexcom,1001,Insulet,2026-01-01T00:00:00,2880,2100,0.918,
+adolescent003-base,adolescent#003,base,,,Dexcom,1002,Insulet,2026-01-01T00:00:00,2880,2100,0.648,
+adolescent003-no-meal,adolescent#003,no-meal,adolescent003-base,meal-d2-lunch,Dexcom,1002,Insulet,2026-01-01T00:00:00,2880,2100,0.648,12 sensor readings sit at the sensor's limit (39 or 600 mg/dL)
+adolescent003-no-bolus,adolescent#003,no-bolus,adolescent003-base,bolus-d2-lunch,Dexcom,1002,Insulet,2026-01-01T00:00:00,2880,2100,0.648,
+adolescent004-base,adolescent#004,base,,,Dexcom,1003,Insulet,2026-01-01T00:00:00,2880,2100,0.8735,
+adolescent004-no-meal,adolescent#004,no-meal,adolescent004-base,meal-d2-lunch,Dexcom,1003,Insulet,2026-01-01T00:00:00,2880,2100,0.8735,
+adolescent004-no-bolus,adolescent#004,no-bolus,adolescent004-base,bolus-d2-lunch,Dexcom,1003,Insulet,2026-01-01T00:00:00,2880,2100,0.8735,
+adolescent005-base,adolescent#005,base,,,Dexcom,1004,Insulet,2026-01-01T00:00:00,2880,2100,0.7225,
+adolescent005-no-meal,adolescent#005,no-meal,adolescent005-base,meal-d2-lunch,Dexcom,1004,Insulet,2026-01-01T00:00:00,2880,2100,0.7225,
+adolescent005-no-bolus,adolescent#005,no-bolus,adolescent005-base,bolus-d2-lunch,Dexcom,1004,Insulet,2026-01-01T00:00:00,2880,2100,0.7225,
+adolescent006-base,adolescent#006,base,,,Dexcom,1005,Insulet,2026-01-01T00:00:00,2880,2100,0.8755,
+adolescent006-no-meal,adolescent#006,no-meal,adolescent006-base,meal-d2-lunch,Dexcom,1005,Insulet,2026-01-01T00:00:00,2880,2100,0.8755,6 sensor readings sit at the sensor's limit (39 or 600 mg/dL)
+adolescent006-no-bolus,adolescent#006,no-bolus,adolescent006-base,bolus-d2-lunch,Dexcom,1005,Insulet,2026-01-01T00:00:00,2880,2100,0.8755,
+adolescent007-base,adolescent#007,base,,,Dexcom,1006,Insulet,2026-01-01T00:00:00,2880,2100,0.7765,
+adolescent007-no-meal,adolescent#007,no-meal,adolescent007-base,meal-d2-lunch,Dexcom,1006,Insulet,2026-01-01T00:00:00,2880,2100,0.7765,
+adolescent007-no-bolus,adolescent#007,no-bolus,adolescent007-base,bolus-d2-lunch,Dexcom,1006,Insulet,2026-01-01T00:00:00,2880,2100,0.7765,
+adolescent008-base,adolescent#008,base,,,Dexcom,1007,Insulet,2026-01-01T00:00:00,2880,2100,0.558,
+adolescent008-no-meal,adolescent#008,no-meal,adolescent008-base,meal-d2-lunch,Dexcom,1007,Insulet,2026-01-01T00:00:00,2880,2100,0.558,5 sensor readings sit at the sensor's limit (39 or 600 mg/dL)
+adolescent008-no-bolus,adolescent#008,no-bolus,adolescent008-base,bolus-d2-lunch,Dexcom,1007,Insulet,2026-01-01T00:00:00,2880,2100,0.558,
+adolescent009-base,adolescent#009,base,,,Dexcom,1008,Insulet,2026-01-01T00:00:00,2880,2100,0.6065,
+adolescent009-no-meal,adolescent#009,no-meal,adolescent009-base,meal-d2-lunch,Dexcom,1008,Insulet,2026-01-01T00:00:00,2880,2100,0.6065,
+adolescent009-no-bolus,adolescent#009,no-bolus,adolescent009-base,bolus-d2-lunch,Dexcom,1008,Insulet,2026-01-01T00:00:00,2880,2100,0.6065,
+adolescent010-base,adolescent#010,base,,,Dexcom,1009,Insulet,2026-01-01T00:00:00,2880,2100,0.787,
+adolescent010-no-meal,adolescent#010,no-meal,adolescent010-base,meal-d2-lunch,Dexcom,1009,Insulet,2026-01-01T00:00:00,2880,2100,0.787,"interstitial glucose falls to 35.2 mg/dL (below 40); the model has no glucagon, so lows this deep are less believable | 30 sensor readings sit at the sensor's limit (39 or 600 mg/dL)"
+adolescent010-no-bolus,adolescent#010,no-bolus,adolescent010-base,bolus-d2-lunch,Dexcom,1009,Insulet,2026-01-01T00:00:00,2880,2100,0.787,
+adult001-base,adult#001,base,,,Dexcom,1010,Insulet,2026-01-01T00:00:00,2880,2100,1.2675,16 sensor readings sit at the sensor's limit (39 or 600 mg/dL)
+adult001-no-meal,adult#001,no-meal,adult001-base,meal-d2-lunch,Dexcom,1010,Insulet,2026-01-01T00:00:00,2880,2100,1.2675,"interstitial glucose falls to 38.3 mg/dL (below 40); the model has no glucagon, so lows this deep are less believable | 66 sensor readings sit at the sensor's limit (39 or 600 mg/dL)"
+adult001-no-bolus,adult#001,no-bolus,adult001-base,bolus-d2-lunch,Dexcom,1010,Insulet,2026-01-01T00:00:00,2880,2100,1.2675,16 sensor readings sit at the sensor's limit (39 or 600 mg/dL)
+adult002-base,adult#002,base,,,Dexcom,1011,Insulet,2026-01-01T00:00:00,2880,2100,1.3695,
+adult002-no-meal,adult#002,no-meal,adult002-base,meal-d2-lunch,Dexcom,1011,Insulet,2026-01-01T00:00:00,2880,2100,1.3695,"interstitial glucose falls to 33.5 mg/dL (below 40); the model has no glucagon, so lows this deep are less believable | 73 sensor readings sit at the sensor's limit (39 or 600 mg/dL)"
+adult002-no-bolus,adult#002,no-bolus,adult002-base,bolus-d2-lunch,Dexcom,1011,Insulet,2026-01-01T00:00:00,2880,2100,1.3695,
+adult003-base,adult#003,base,,,Dexcom,1012,Insulet,2026-01-01T00:00:00,2880,2100,1.4255,
+adult003-no-meal,adult#003,no-meal,adult003-base,meal-d2-lunch,Dexcom,1012,Insulet,2026-01-01T00:00:00,2880,2100,1.4255,"interstitial glucose falls to 16.4 mg/dL (below 40); the model has no glucagon, so lows this deep are less believable | 76 sensor readings sit at the sensor's limit (39 or 600 mg/dL)"
+adult003-no-bolus,adult#003,no-bolus,adult003-base,bolus-d2-lunch,Dexcom,1012,Insulet,2026-01-01T00:00:00,2880,2100,1.4255,
+adult004-base,adult#004,base,,,Dexcom,1013,Insulet,2026-01-01T00:00:00,2880,2100,0.888,
+adult004-no-meal,adult#004,no-meal,adult004-base,meal-d2-lunch,Dexcom,1013,Insulet,2026-01-01T00:00:00,2880,2100,0.888,13 sensor readings sit at the sensor's limit (39 or 600 mg/dL)
+adult004-no-bolus,adult#004,no-bolus,adult004-base,bolus-d2-lunch,Dexcom,1013,Insulet,2026-01-01T00:00:00,2880,2100,0.888,
+adult005-base,adult#005,base,,,Dexcom,1014,Insulet,2026-01-01T00:00:00,2880,2100,1.18,
+adult005-no-meal,adult#005,no-meal,adult005-base,meal-d2-lunch,Dexcom,1014,Insulet,2026-01-01T00:00:00,2880,2100,1.18,"interstitial glucose falls to 25.2 mg/dL (below 40); the model has no glucagon, so lows this deep are less believable | 88 sensor readings sit at the sensor's limit (39 or 600 mg/dL)"
+adult005-no-bolus,adult#005,no-bolus,adult005-base,bolus-d2-lunch,Dexcom,1014,Insulet,2026-01-01T00:00:00,2880,2100,1.18,
+adult006-base,adult#006,base,,,Dexcom,1015,Insulet,2026-01-01T00:00:00,2880,2100,1.7245,
+adult006-no-meal,adult#006,no-meal,adult006-base,meal-d2-lunch,Dexcom,1015,Insulet,2026-01-01T00:00:00,2880,2100,1.7245,"interstitial glucose falls to 34.1 mg/dL (below 40); the model has no glucagon, so lows this deep are less believable | 30 sensor readings sit at the sensor's limit (39 or 600 mg/dL)"
+adult006-no-bolus,adult#006,no-bolus,adult006-base,bolus-d2-lunch,Dexcom,1015,Insulet,2026-01-01T00:00:00,2880,2100,1.7245,
+adult007-base,adult#007,base,,,Dexcom,1016,Insulet,2026-01-01T00:00:00,2880,2100,1.3715,
+adult007-no-meal,adult#007,no-meal,adult007-base,meal-d2-lunch,Dexcom,1016,Insulet,2026-01-01T00:00:00,2880,2100,1.3715,16 sensor readings sit at the sensor's limit (39 or 600 mg/dL)
+adult007-no-bolus,adult#007,no-bolus,adult007-base,bolus-d2-lunch,Dexcom,1016,Insulet,2026-01-01T00:00:00,2880,2100,1.3715,
+adult008-base,adult#008,base,,,Dexcom,1017,Insulet,2026-01-01T00:00:00,2880,2100,1.1415,
+adult008-no-meal,adult#008,no-meal,adult008-base,meal-d2-lunch,Dexcom,1017,Insulet,2026-01-01T00:00:00,2880,2100,1.1415,"interstitial glucose falls to 39.2 mg/dL (below 40); the model has no glucagon, so lows this deep are less believable | 6 sensor readings sit at the sensor's limit (39 or 600 mg/dL)"
+adult008-no-bolus,adult#008,no-bolus,adult008-base,bolus-d2-lunch,Dexcom,1017,Insulet,2026-01-01T00:00:00,2880,2100,1.1415,
+adult009-base,adult#009,base,,,Dexcom,1018,Insulet,2026-01-01T00:00:00,2880,2100,1.134,
+adult009-no-meal,adult#009,no-meal,adult009-base,meal-d2-lunch,Dexcom,1018,Insulet,2026-01-01T00:00:00,2880,2100,1.134,"interstitial glucose falls to 10.3 mg/dL (below 40); the model has no glucagon, so lows this deep are less believable | 66 sensor readings sit at the sensor's limit (39 or 600 mg/dL)"
+adult009-no-bolus,adult#009,no-bolus,adult009-base,bolus-d2-lunch,Dexcom,1018,Insulet,2026-01-01T00:00:00,2880,2100,1.134,
+adult010-base,adult#010,base,,,Dexcom,1019,Insulet,2026-01-01T00:00:00,2880,2100,1.0185,
+adult010-no-meal,adult#010,no-meal,adult010-base,meal-d2-lunch,Dexcom,1019,Insulet,2026-01-01T00:00:00,2880,2100,1.0185,8 sensor readings sit at the sensor's limit (39 or 600 mg/dL)
+adult010-no-bolus,adult#010,no-bolus,adult010-base,bolus-d2-lunch,Dexcom,1019,Insulet,2026-01-01T00:00:00,2880,2100,1.0185,
+child001-base,child#001,base,,,Dexcom,1020,Insulet,2026-01-01T00:00:00,2880,2100,0.3945,
+child001-no-meal,child#001,no-meal,child001-base,meal-d2-lunch,Dexcom,1020,Insulet,2026-01-01T00:00:00,2880,2100,0.3945,"interstitial glucose falls to 24.6 mg/dL (below 40); the model has no glucagon, so lows this deep are less believable | 52 sensor readings sit at the sensor's limit (39 or 600 mg/dL)"
+child001-no-bolus,child#001,no-bolus,child001-base,bolus-d2-lunch,Dexcom,1020,Insulet,2026-01-01T00:00:00,2880,2100,0.3945,
+child002-base,child#002,base,,,Dexcom,1021,Insulet,2026-01-01T00:00:00,2880,2100,0.395,
+child002-no-meal,child#002,no-meal,child002-base,meal-d2-lunch,Dexcom,1021,Insulet,2026-01-01T00:00:00,2880,2100,0.395,16 sensor readings sit at the sensor's limit (39 or 600 mg/dL)
+child002-no-bolus,child#002,no-bolus,child002-base,bolus-d2-lunch,Dexcom,1021,Insulet,2026-01-01T00:00:00,2880,2100,0.395,
+child003-base,child#003,base,,,Dexcom,1022,Insulet,2026-01-01T00:00:00,2880,2100,0.289,
+child003-no-meal,child#003,no-meal,child003-base,meal-d2-lunch,Dexcom,1022,Insulet,2026-01-01T00:00:00,2880,2100,0.289,"interstitial glucose falls to 37.0 mg/dL (below 40); the model has no glucagon, so lows this deep are less believable | 47 sensor readings sit at the sensor's limit (39 or 600 mg/dL)"
+child003-no-bolus,child#003,no-bolus,child003-base,bolus-d2-lunch,Dexcom,1022,Insulet,2026-01-01T00:00:00,2880,2100,0.289,
+child004-base,child#004,base,,,Dexcom,1023,Insulet,2026-01-01T00:00:00,2880,2100,0.4925,27 sensor readings sit at the sensor's limit (39 or 600 mg/dL)
+child004-no-meal,child#004,no-meal,child004-base,meal-d2-lunch,Dexcom,1023,Insulet,2026-01-01T00:00:00,2880,2100,0.4925,"interstitial glucose falls to 16.5 mg/dL (below 40); the model has no glucagon, so lows this deep are less believable | 93 sensor readings sit at the sensor's limit (39 or 600 mg/dL)"
+child004-no-bolus,child#004,no-bolus,child004-base,bolus-d2-lunch,Dexcom,1023,Insulet,2026-01-01T00:00:00,2880,2100,0.4925,27 sensor readings sit at the sensor's limit (39 or 600 mg/dL)
+child005-base,child#005,base,,,Dexcom,1024,Insulet,2026-01-01T00:00:00,2880,2100,0.515,
+child005-no-meal,child#005,no-meal,child005-base,meal-d2-lunch,Dexcom,1024,Insulet,2026-01-01T00:00:00,2880,2100,0.515,"interstitial glucose falls to 13.8 mg/dL (below 40); the model has no glucagon, so lows this deep are less believable | 103 sensor readings sit at the sensor's limit (39 or 600 mg/dL)"
+child005-no-bolus,child#005,no-bolus,child005-base,bolus-d2-lunch,Dexcom,1024,Insulet,2026-01-01T00:00:00,2880,2100,0.515,
+child006-base,child#006,base,,,Dexcom,1025,Insulet,2026-01-01T00:00:00,2880,2100,0.404,
+child006-no-meal,child#006,no-meal,child006-base,meal-d2-lunch,Dexcom,1025,Insulet,2026-01-01T00:00:00,2880,2100,0.404,"interstitial glucose falls to 22.5 mg/dL (below 40); the model has no glucagon, so lows this deep are less believable | 86 sensor readings sit at the sensor's limit (39 or 600 mg/dL)"
+child006-no-bolus,child#006,no-bolus,child006-base,bolus-d2-lunch,Dexcom,1025,Insulet,2026-01-01T00:00:00,2880,2100,0.404,
+child007-base,child#007,base,,,Dexcom,1026,Insulet,2026-01-01T00:00:00,2880,2100,0.467,
+child007-no-meal,child#007,no-meal,child007-base,meal-d2-lunch,Dexcom,1026,Insulet,2026-01-01T00:00:00,2880,2100,0.467,"interstitial glucose falls to 32.7 mg/dL (below 40); the model has no glucagon, so lows this deep are less believable | 29 sensor readings sit at the sensor's limit (39 or 600 mg/dL)"
+child007-no-bolus,child#007,no-bolus,child007-base,bolus-d2-lunch,Dexcom,1026,Insulet,2026-01-01T00:00:00,2880,2100,0.467,
+child008-base,child#008,base,,,Dexcom,1027,Insulet,2026-01-01T00:00:00,2880,2100,0.34,
+child008-no-meal,child#008,no-meal,child008-base,meal-d2-lunch,Dexcom,1027,Insulet,2026-01-01T00:00:00,2880,2100,0.34,
+child008-no-bolus,child#008,no-bolus,child008-base,bolus-d2-lunch,Dexcom,1027,Insulet,2026-01-01T00:00:00,2880,2100,0.34,
+child009-base,child#009,base,,,Dexcom,1028,Insulet,2026-01-01T00:00:00,2880,2100,0.3915,
+child009-no-meal,child#009,no-meal,child009-base,meal-d2-lunch,Dexcom,1028,Insulet,2026-01-01T00:00:00,2880,2100,0.3915,4 sensor readings sit at the sensor's limit (39 or 600 mg/dL)
+child009-no-bolus,child#009,no-bolus,child009-base,bolus-d2-lunch,Dexcom,1028,Insulet,2026-01-01T00:00:00,2880,2100,0.3915,
+child010-base,child#010,base,,,Dexcom,1029,Insulet,2026-01-01T00:00:00,2880,2100,0.3975,
+child010-no-meal,child#010,no-meal,child010-base,meal-d2-lunch,Dexcom,1029,Insulet,2026-01-01T00:00:00,2880,2100,0.3975,
+child010-no-bolus,child#010,no-bolus,child010-base,bolus-d2-lunch,Dexcom,1029,Insulet,2026-01-01T00:00:00,2880,2100,0.3975,

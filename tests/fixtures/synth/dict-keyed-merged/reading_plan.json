@@ -1,0 +1,43 @@
+{
+ "records": {
+  "table": "trials",
+  "id": "id"
+ },
+ "episodes": {
+  "key": null,
+  "time_model": "continuous",
+  "time_unit": "s",
+  "split": "split"
+ },
+ "entities": [
+  {
+   "each": "",
+   "id": {
+    "const": "sensor"
+   },
+   "kind": {
+    "const": "sensor"
+   }
+  }
+ ],
+ "steps": [
+  {
+   "each": "/sensors/*/*",
+   "id": "t",
+   "t": "t"
+  }
+ ],
+ "observations": [
+  {
+   "each": "/sensors/*/*",
+   "entity": {
+    "const": "sensor"
+   },
+   "quantity": {
+    "const": "v"
+   },
+   "value": "v",
+   "step": "t"
+  }
+ ]
+}

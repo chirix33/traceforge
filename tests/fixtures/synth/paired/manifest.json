@@ -1,0 +1,23 @@
+{
+ "manifest_version": "1",
+ "dataset_id": "paired",
+ "domain": "other",
+ "tables": [
+  {
+   "id": "runs",
+   "path": "runs.jsonl"
+  },
+  {
+   "id": "variants",
+   "path": "variants.jsonl"
+  }
+ ],
+ "adapter": "plan:reading_plan.json",
+ "answer_tolerances": [
+  {
+   "quantity": "temperature",
+   "metric": "absolute",
+   "absolute": 0.05
+  }
+ ]
+}

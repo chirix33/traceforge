@@ -1,0 +1,44 @@
+[
+  {
+    "id": "simphysqa-spq02-pairs",
+    "title": "Matched motion pairs",
+    "domain": "physics",
+    "shape": "Nested JSON, numeric time series",
+    "blurb": "SimPhysQA arms, boxes, vehicles and tethered loads, with re-runs that leave out one intervention.",
+    "origin": "Simulated",
+    "license": "CC BY 4.0, Kaushik Roy",
+    "recorded_on": "GPT-5.6 Sol, 23 November 2026 evaluation",
+    "correction": "The evaluation's recorded Gate 1 correction groups the records that share one trace: 22 readings become 16 episodes."
+  },
+  {
+    "id": "chronocti-eval",
+    "title": "Threat reports",
+    "domain": "cybersecurity",
+    "shape": "Excel table and report texts, order only",
+    "blurb": "ChronoCTI: attack steps that experts ordered from real threat reports.",
+    "origin": "Real",
+    "license": "Apache 2.0 (ChronoCTI); report texts belong to their publishers",
+    "recorded_on": "GPT-5.6 Sol, 23 November 2026 evaluation"
+  },
+  {
+    "id": "simglucose-t1d",
+    "title": "Glucose days",
+    "domain": "health",
+    "shape": "JSON Lines joined to a patient table",
+    "blurb": "Simulated type 1 diabetes days, with matched runs that leave out a meal or a dose.",
+    "origin": "Simulated, no patients",
+    "license": "MIT (simglucose)",
+    "recorded_on": "GPT-5.6 Sol, 23 November 2026 evaluation",
+    "note": "The plan was recorded on all 30 simulated patients. Here it reads 6 of them, so the demo stays quick."
+  },
+  {
+    "id": "h2-sim-events",
+    "title": "Humanoid event log",
+    "domain": "robotics",
+    "shape": "Timestamped events and readings",
+    "blurb": "A simulated Unitree H2 picking and placing objects, with re-runs that skip a push.",
+    "origin": "Simulated",
+    "license": "Released with TraceForge",
+    "recorded_on": "GPT-5.6 Sol, 23 November 2026 evaluation"
+  }
+]

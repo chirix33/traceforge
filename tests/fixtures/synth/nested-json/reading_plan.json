@@ -1,0 +1,58 @@
+{
+ "records": {
+  "table": "trials",
+  "id": "/trial/id"
+ },
+ "episodes": {
+  "key": null,
+  "time_model": "continuous",
+  "time_unit": "s",
+  "split": "/trial/split"
+ },
+ "entities": [
+  {
+   "each": "/rig/sensors/*",
+   "id": "@key",
+   "kind": {
+    "const": "sensor"
+   }
+  }
+ ],
+ "steps": [
+  {
+   "each": "/rig/sensors/*/samples/*",
+   "id": "at/sec",
+   "t": "at/sec"
+  }
+ ],
+ "observations": [
+  {
+   "each": "/rig/sensors/*/samples/*",
+   "entity": "../@key",
+   "quantity": {
+    "const": "voltage"
+   },
+   "value": "reading/value",
+   "unit": "reading/unit",
+   "step": "at/sec"
+  }
+ ],
+ "events": [
+  {
+   "each": "/log/phases/*/events/*",
+   "type": "kind",
+   "t_start": "at",
+   "parameters": [
+    {
+     "each": "params/*",
+     "name": "k",
+     "value": "v",
+     "unit": "u"
+    }
+   ]
+  }
+ ],
+ "ignored": {
+  "/rig/sensors/*/meta": "calibration metadata"
+ }
+}

@@ -1,0 +1,189 @@
+{
+ "records": {
+  "table": "runs",
+  "id": "run_id",
+  "join": [
+   {
+    "table": "patients",
+    "on": "patient_id"
+   }
+  ]
+ },
+ "episodes": {
+  "time_model": "continuous",
+  "time_unit": "min",
+  "context": {
+   "setting": "/setting",
+   "controller": "/controller"
+  }
+ },
+ "entities": [
+  {
+   "id": "/patient_id",
+   "kind": {
+    "const": "patient"
+   }
+  }
+ ],
+ "steps": [
+  {
+   "each": "/readings/*",
+   "id": "t_min",
+   "t": "t_min",
+   "timestamp": "time",
+   "observed": true
+  },
+  {
+   "each": "/readings_after_cutoff/*",
+   "id": "t_min",
+   "t": "t_min",
+   "timestamp": "time"
+  }
+ ],
+ "observations": [
+  {
+   "each": "/attributes/*",
+   "entity": "/patient_id",
+   "quantity": "name",
+   "value": "value",
+   "unit": "unit"
+  },
+  {
+   "each": "/readings/*",
+   "entity": "/patient_id",
+   "quantity": "series",
+   "value": "value",
+   "unit": "unit",
+   "step": "t_min"
+  },
+  {
+   "each": "/readings_after_cutoff/*",
+   "entity": "/patient_id",
+   "quantity": "series",
+   "value": "value",
+   "unit": "unit",
+   "step": "t_min"
+  }
+ ],
+ "events": [
+  {
+   "each": "/basal/*",
+   "id": "event_id",
+   "type": {
+    "const": "basal_rate"
+   },
+   "role": {
+    "const": "control"
+   },
+   "entities": [
+    "/patient_id"
+   ],
+   "t_start": "t_min",
+   "t_end": "t_end_min",
+   "scheduled": true,
+   "parameters": [
+    {
+     "each": ".",
+     "name": {
+      "const": "basal_rate"
+     },
+     "value": "rate_U_per_h",
+     "unit": {
+      "const": "U/h"
+     }
+    }
+   ]
+  },
+  {
+   "each": "/meals/*",
+   "id": "event_id",
+   "type": {
+    "const": "meal"
+   },
+   "label": "meal",
+   "role": {
+    "const": "intervention"
+   },
+   "entities": [
+    "/patient_id"
+   ],
+   "t_start": "t_min",
+   "t_end": "t_end_min",
+   "scheduled": true,
+   "parameters": [
+    {
+     "each": ".",
+     "name": {
+      "const": "carbohydrate"
+     },
+     "value": "carbs_g",
+     "unit": {
+      "const": "g"
+     }
+    }
+   ]
+  },
+  {
+   "each": "/boluses/*",
+   "id": "event_id",
+   "type": {
+    "const": "bolus"
+   },
+   "role": {
+    "const": "intervention"
+   },
+   "entities": [
+    "/patient_id"
+   ],
+   "t_start": "t_min",
+   "t_end": "t_end_min",
+   "scheduled": true,
+   "parameters": [
+    {
+     "each": ".",
+     "name": {
+      "const": "insulin"
+     },
+     "value": "insulin_U",
+     "unit": {
+      "const": "U"
+     }
+    }
+   ]
+  }
+ ],
+ "outcomes": [
+  {
+   "each": "/outcomes/*",
+   "name": "name",
+   "value": "value",
+   "step": "t_min"
+  }
+ ],
+ "variants": {
+  "table": "variants",
+  "alternative": "alternative_run_id",
+  "of": "base_run_id",
+  "omitted": "omitted_event_id"
+ },
+ "ignored": {
+  "/run_kind": "run bookkeeping; the matched runs are declared in the variants table",
+  "/replay_of": "run bookkeeping; the matched runs are declared in the variants table",
+  "/omitted_event_id": "run bookkeeping; the matched runs are declared in the variants table",
+  "/sensor": "device names, also in the setting text",
+  "/pump": "device names, also in the setting text",
+  "/sensor_seed": "the generator's random seed",
+  "/start_time": "the run's start; every reading carries its own time",
+  "/duration_min": "the run's length; the readings show it",
+  "/observed_until_min": "the observed window, which the split of the readings lists declares",
+  "/flags": "the generator's warnings about the run (severe lows, readings at the sensor limit)",
+  "/age_group": "the patient's group, also in the setting text",
+  "/readings/*/clipped": "a reading sits at the sensor's limit",
+  "/readings_after_cutoff/*/clipped": "a reading sits at the sensor's limit",
+  "/meals/*/day": "the day number; the time says it",
+  "/meals/*/time": "clock time of the meal; t_min says it",
+  "/boluses/*/time": "clock time of the bolus; t_min says it",
+  "/boluses/*/for_meal": "the meal the bolus was given for (bookkeeping)",
+  "/basal/*/time": "clock time; t_min says it"
+ }
+}

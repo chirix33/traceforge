@@ -1,0 +1,4 @@
+# Released datasets: keep every byte as generated. Their SHA-256 values are recorded in each
+# generation-manifest.json and in the evaluation's freeze record, so no line-ending conversion.
+bundles/simglucose-t1d/** -text
+bundles/h2-sim-events/** -text

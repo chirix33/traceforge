@@ -1,0 +1,19 @@
+{
+ "manifest_version": "1",
+ "dataset_id": "vector-tol",
+ "domain": "other",
+ "tables": [
+  {
+   "id": "v",
+   "path": "v.jsonl"
+  }
+ ],
+ "adapter": "plan:reading_plan.json",
+ "answer_tolerances": [
+  {
+   "quantity": "position",
+   "metric": "absolute",
+   "absolute": 0.01
+  }
+ ]
+}

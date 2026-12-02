@@ -1,0 +1,50 @@
+[
+  {
+    "alternative_sample_id": "spq-cf-cb6d47eb575e8f009119e0b6-alternative",
+    "parent_sample_id": "a103567e04445fdac1c6a04a3ecd5c5f",
+    "omitted_event_id": "7f8d2fe0b0ac75660629d35d63ba9b93",
+    "pair_id": "spq-cf-cb6d47eb575e8f009119e0b6"
+  },
+  {
+    "alternative_sample_id": "spq-cf-632234e5dde98c9e3f45bb83-alternative",
+    "parent_sample_id": "b4d5d770a3b1cb9dd322b86278026a81",
+    "omitted_event_id": "b8de01212ab9e28526ad37cd561b12d6",
+    "pair_id": "spq-cf-632234e5dde98c9e3f45bb83"
+  },
+  {
+    "alternative_sample_id": "spq-cf-3433d54a77e5aca3aa5da6ba-alternative",
+    "parent_sample_id": "02f51b3b6fa78aca6fe558fed237a663",
+    "omitted_event_id": "3b509c59a339ea96f04add3c3c39fae0",
+    "pair_id": "spq-cf-3433d54a77e5aca3aa5da6ba"
+  },
+  {
+    "alternative_sample_id": "spq-cf-17fa1b217076ba1ea1c40fce-alternative",
+    "parent_sample_id": "e334110d86a884271b8288d7a31a6d02",
+    "omitted_event_id": "4f423b084d7e214a99add8e4cf0b85ff",
+    "pair_id": "spq-cf-17fa1b217076ba1ea1c40fce"
+  },
+  {
+    "alternative_sample_id": "spq-cf-51acc3cc64c1fa0f5accc571-alternative",
+    "parent_sample_id": "01863fd6b9e584c3a5f506ed7013dd80",
+    "omitted_event_id": "6f36ecbddf6df41f456e18095b879a98",
+    "pair_id": "spq-cf-51acc3cc64c1fa0f5accc571"
+  },
+  {
+    "alternative_sample_id": "spq-cf-f14d72eca263068b20ca273b-alternative",
+    "parent_sample_id": "986c42ed1d7610ce0f03938bb533bcb0",
+    "omitted_event_id": "d07cee87c1b8951abd4b7cb260a3356a",
+    "pair_id": "spq-cf-f14d72eca263068b20ca273b"
+  },
+  {
+    "alternative_sample_id": "spq-cf-f0c4ff7a3c3ffac4eb9c1b7d-alternative",
+    "parent_sample_id": "c98ad70f0b7832c568bc896c64615abe",
+    "omitted_event_id": "ab1cd4958384388687ba06ab4f891dfd",
+    "pair_id": "spq-cf-f0c4ff7a3c3ffac4eb9c1b7d"
+  },
+  {
+    "alternative_sample_id": "spq-cf-cb55c59d6c4094f3d4411fa3-alternative",
+    "parent_sample_id": "0986e8af85ed349fb932fa9b1b87f5d6",
+    "omitted_event_id": "075407722aa7bbc935a16f757892bf05",
+    "pair_id": "spq-cf-cb55c59d6c4094f3d4411fa3"
+  }
+]

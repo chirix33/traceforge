@@ -1,0 +1,42 @@
+{
+ "records": {
+  "table": "tidy",
+  "id": ""
+ },
+ "episodes": {
+  "key": "session",
+  "time_model": "continuous",
+  "time_unit": "s",
+  "split": "split"
+ },
+ "entities": [
+  {
+   "each": "",
+   "id": "entity",
+   "kind": {
+    "const": "pump"
+   }
+  }
+ ],
+ "steps": [
+  {
+   "each": "",
+   "id": "time",
+   "t": "time"
+  }
+ ],
+ "observations": [
+  {
+   "each": "",
+   "entity": "entity",
+   "quantity": {
+    "const": "flow"
+   },
+   "value": "value",
+   "unit": {
+    "const": "L/min"
+   },
+   "step": "time"
+  }
+ ]
+}

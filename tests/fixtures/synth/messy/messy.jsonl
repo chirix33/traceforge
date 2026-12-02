@@ -1,0 +1,75 @@
+{"device": "Zoë", "ts": "2026-03-29T01:00:00", "reading": 20.0, "status": "ok", "note": null}
+{"device": "Zoë", "ts": "2026-03-29T01:03:00+00:00", "reading": 20.5, "status": "OK", "note": null}
+{"device": "Zoë", "ts": "2026-03-29T01:06:00+00:00", "reading": 21.0, "status": "ok ", "note": null}
+{"device": "Zoë", "ts": "2026-03-29T01:09:00+00:00", "reading": 21.5, "status": null, "note": "überprüft"}
+{"device": "Zoë", "ts": "2026-03-29T01:12:00+00:00", "reading": null, "status": "ok", "note": null}
+{"device": "Zoë", "ts": "2026-03-29T01:15:00+00:00", "reading": "n/a", "status": "OK", "note": null}
+{"device": "Zoë", "ts": "2026-03-29T01:18:00+00:00", "reading": "21,5", "status": "ok ", "note": null}
+{"device": "Zoë", "ts": "2026-03-29T01:21:00", "reading": 23.5, "status": null, "note": null}
+{"device": "Zoë", "ts": "2026-03-29T01:24:00+00:00", "reading": 24.0, "status": "ok", "note": null}
+{"device": "Zoë", "ts": "2026-03-29T01:27:00+00:00", "reading": 24.5, "status": "OK", "note": null}
+{"device": "Zoë", "ts": "2026-03-29T01:30:00+00:00", "reading": 25.0, "status": "ok ", "note": null}
+{"device": "Zoë", "ts": "2026-03-29T01:33:00+00:00", "reading": 25.5, "status": null, "note": null}
+{"device": "Zoë", "ts": "2026-03-29T01:36:00+00:00", "reading": 26.0, "status": "ok", "note": null}
+{"device": "Zoë", "ts": "2026-03-29T01:39:00+00:00", "reading": null, "status": "OK", "note": null}
+{"device": "Zoë", "ts": "2026-03-29T01:42:00", "reading": 27.0, "status": "ok ", "note": null}
+{"device": "Zoë", "ts": "2026-03-29T01:45:00+00:00", "reading": 27.5, "status": null, "note": null}
+{"device": "Zoë", "ts": "2026-03-29T01:48:00+00:00", "reading": "n/a", "status": "ok", "note": null}
+{"device": "Zoë", "ts": "2026-03-29T01:51:00+00:00", "reading": 28.5, "status": "OK", "note": null}
+{"device": "Zoë", "ts": "2026-03-29T01:54:00+00:00", "reading": 29.0, "status": "ok ", "note": null}
+{"device": "Zoë", "ts": "2026-03-29T01:57:00+00:00", "reading": "21,5", "status": null, "note": null}
+{"device": "Zoë", "ts": "2026-03-29T01:60:00+00:00", "reading": 30.0, "status": "ok", "note": null}
+{"device": "Zoë", "ts": "2026-03-29T01:63:00", "reading": 30.5, "status": "OK", "note": null}
+{"device": "Zoë", "ts": "2026-03-29T01:66:00+00:00", "reading": null, "status": "ok ", "note": null}
+{"device": "Zoë", "ts": "2026-03-29T01:69:00+00:00", "reading": 31.5, "status": null, "note": null}
+{"device": "Zoë", "ts": "2026-03-29T01:72:00+00:00", "reading": 32.0, "status": "ok", "note": null}
+{"device": "東京-センサー", "ts": "2026-03-29T01:00:00", "reading": 20.0, "status": "ok", "note": null}
+{"device": "東京-センサー", "ts": "2026-03-29T01:03:00+05:30", "reading": 20.5, "status": "OK", "note": null}
+{"device": "東京-センサー", "ts": "2026-03-29T01:06:00+05:30", "reading": 21.0, "status": "ok ", "note": null}
+{"device": "東京-センサー", "ts": "2026-03-29T01:09:00+05:30", "reading": 21.5, "status": null, "note": "überprüft"}
+{"device": "東京-センサー", "ts": "2026-03-29T01:12:00+05:30", "reading": null, "status": "ok", "note": null}
+{"device": "東京-センサー", "ts": "2026-03-29T01:15:00+05:30", "reading": "n/a", "status": "OK", "note": null}
+{"device": "東京-センサー", "ts": "2026-03-29T01:18:00+05:30", "reading": "21,5", "status": "ok ", "note": null}
+{"device": "東京-センサー", "ts": "2026-03-29T01:21:00", "reading": 23.5, "status": null, "note": null}
+{"device": "東京-センサー", "ts": "2026-03-29T01:24:00+05:30", "reading": 24.0, "status": "ok", "note": null}
+{"device": "東京-センサー", "ts": "2026-03-29T01:27:00+05:30", "reading": 24.5, "status": "OK", "note": null}
+{"device": "東京-センサー", "ts": "2026-03-29T01:30:00+05:30", "reading": 25.0, "status": "ok ", "note": null}
+{"device": "東京-センサー", "ts": "2026-03-29T01:33:00+05:30", "reading": 25.5, "status": null, "note": null}
+{"device": "東京-センサー", "ts": "2026-03-29T01:36:00+05:30", "reading": 26.0, "status": "ok", "note": null}
+{"device": "東京-センサー", "ts": "2026-03-29T01:39:00+05:30", "reading": null, "status": "OK", "note": null}
+{"device": "東京-センサー", "ts": "2026-03-29T01:42:00", "reading": 27.0, "status": "ok ", "note": null}
+{"device": "東京-センサー", "ts": "2026-03-29T01:45:00+05:30", "reading": 27.5, "status": null, "note": null}
+{"device": "東京-センサー", "ts": "2026-03-29T01:48:00+05:30", "reading": "n/a", "status": "ok", "note": null}
+{"device": "東京-センサー", "ts": "2026-03-29T01:51:00+05:30", "reading": 28.5, "status": "OK", "note": null}
+{"device": "東京-センサー", "ts": "2026-03-29T01:54:00+05:30", "reading": 29.0, "status": "ok ", "note": null}
+{"device": "東京-センサー", "ts": "2026-03-29T01:57:00+05:30", "reading": "21,5", "status": null, "note": null}
+{"device": "東京-センサー", "ts": "2026-03-29T01:60:00+05:30", "reading": 30.0, "status": "ok", "note": null}
+{"device": "東京-センサー", "ts": "2026-03-29T01:63:00", "reading": 30.5, "status": "OK", "note": null}
+{"device": "東京-センサー", "ts": "2026-03-29T01:66:00+05:30", "reading": null, "status": "ok ", "note": null}
+{"device": "東京-センサー", "ts": "2026-03-29T01:69:00+05:30", "reading": 31.5, "status": null, "note": null}
+{"device": "東京-センサー", "ts": "2026-03-29T01:72:00+05:30", "reading": 32.0, "status": "ok", "note": null}
+{"device": "sensor 🚀", "ts": "2026-03-29T01:00:00", "reading": 20.0, "status": "ok", "note": null}
+{"device": "sensor 🚀", "ts": "2026-03-29T01:03:00-08:00", "reading": 20.5, "status": "OK", "note": null}
+{"device": "sensor 🚀", "ts": "2026-03-29T01:06:00-08:00", "reading": 21.0, "status": "ok ", "note": null}
+{"device": "sensor 🚀", "ts": "2026-03-29T01:09:00-08:00", "reading": 21.5, "status": null, "note": "überprüft"}
+{"device": "sensor 🚀", "ts": "2026-03-29T01:12:00-08:00", "reading": null, "status": "ok", "note": null}
+{"device": "sensor 🚀", "ts": "2026-03-29T01:15:00-08:00", "reading": "n/a", "status": "OK", "note": null}
+{"device": "sensor 🚀", "ts": "2026-03-29T01:18:00-08:00", "reading": "21,5", "status": "ok ", "note": null}
+{"device": "sensor 🚀", "ts": "2026-03-29T01:21:00", "reading": 23.5, "status": null, "note": null}
+{"device": "sensor 🚀", "ts": "2026-03-29T01:24:00-08:00", "reading": 24.0, "status": "ok", "note": null}
+{"device": "sensor 🚀", "ts": "2026-03-29T01:27:00-08:00", "reading": 24.5, "status": "OK", "note": null}
+{"device": "sensor 🚀", "ts": "2026-03-29T01:30:00-08:00", "reading": 25.0, "status": "ok ", "note": null}
+{"device": "sensor 🚀", "ts": "2026-03-29T01:33:00-08:00", "reading": 25.5, "status": null, "note": null}
+{"device": "sensor 🚀", "ts": "2026-03-29T01:36:00-08:00", "reading": 26.0, "status": "ok", "note": null}
+{"device": "sensor 🚀", "ts": "2026-03-29T01:39:00-08:00", "reading": null, "status": "OK", "note": null}
+{"device": "sensor 🚀", "ts": "2026-03-29T01:42:00", "reading": 27.0, "status": "ok ", "note": null}
+{"device": "sensor 🚀", "ts": "2026-03-29T01:45:00-08:00", "reading": 27.5, "status": null, "note": null}
+{"device": "sensor 🚀", "ts": "2026-03-29T01:48:00-08:00", "reading": "n/a", "status": "ok", "note": null}
+{"device": "sensor 🚀", "ts": "2026-03-29T01:51:00-08:00", "reading": 28.5, "status": "OK", "note": null}
+{"device": "sensor 🚀", "ts": "2026-03-29T01:54:00-08:00", "reading": 29.0, "status": "ok ", "note": null}
+{"device": "sensor 🚀", "ts": "2026-03-29T01:57:00-08:00", "reading": "21,5", "status": null, "note": null}
+{"device": "sensor 🚀", "ts": "2026-03-29T01:60:00-08:00", "reading": 30.0, "status": "ok", "note": null}
+{"device": "sensor 🚀", "ts": "2026-03-29T01:63:00", "reading": 30.5, "status": "OK", "note": null}
+{"device": "sensor 🚀", "ts": "2026-03-29T01:66:00-08:00", "reading": null, "status": "ok ", "note": null}
+{"device": "sensor 🚀", "ts": "2026-03-29T01:69:00-08:00", "reading": 31.5, "status": null, "note": null}
+{"device": "sensor 🚀", "ts": "2026-03-29T01:72:00-08:00", "reading": 32.0, "status": "ok", "note": null}

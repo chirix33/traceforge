@@ -1,0 +1,19 @@
+{
+ "manifest_version": "1",
+ "dataset_id": "wide-xlsx",
+ "domain": "other",
+ "tables": [
+  {
+   "id": "log",
+   "path": "log.xlsx"
+  }
+ ],
+ "adapter": "plan:reading_plan.json",
+ "answer_tolerances": [
+  {
+   "quantity": "temperature",
+   "metric": "absolute",
+   "absolute": 0.1
+  }
+ ]
+}

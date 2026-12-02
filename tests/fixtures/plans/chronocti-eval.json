@@ -1,0 +1,78 @@
+{
+ "records": {
+  "table": "relations",
+  "id": ""
+ },
+ "episodes": {
+  "key": "report",
+  "time_model": "ordinal",
+  "split": "mask",
+  "document": "report"
+ },
+ "entities": [
+  {
+   "id": {
+    "const": "adversary"
+   },
+   "kind": {
+    "const": "actor"
+   },
+   "name": {
+    "const": "adversary"
+   }
+  }
+ ],
+ "events": [
+  {
+   "type": {
+    "path": "T1",
+    "pattern": "^\\s*(T\\d{4}(?:\\.\\d{3})?)"
+   },
+   "label": {
+    "path": "T1",
+    "pattern": "^\\s*T\\d{4}(?:\\.\\d{3})?\\s*:\\s*(.*?)\\s*$"
+   },
+   "entities": [
+    {
+     "const": "adversary"
+    }
+   ]
+  },
+  {
+   "type": {
+    "path": "T2",
+    "pattern": "^\\s*(T\\d{4}(?:\\.\\d{3})?)"
+   },
+   "label": {
+    "path": "T2",
+    "pattern": "^\\s*T\\d{4}(?:\\.\\d{3})?\\s*:\\s*(.*?)\\s*$"
+   },
+   "entities": [
+    {
+     "const": "adversary"
+    }
+   ]
+  }
+ ],
+ "relations": [
+  {
+   "source": {
+    "path": "T1",
+    "pattern": "^\\s*(T\\d{4}(?:\\.\\d{3})?)"
+   },
+   "target": {
+    "path": "T2",
+    "pattern": "^\\s*(T\\d{4}(?:\\.\\d{3})?)"
+   },
+   "label": "relation",
+   "meaning": {
+    "NEXT": "before",
+    "OVERLAP": "overlap",
+    "CONCURRENT": "concurrent"
+   }
+  }
+ ],
+ "ignored": {
+  "/comment": "annotators' free-text comments"
+ }
+}

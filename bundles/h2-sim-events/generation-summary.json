@@ -1,0 +1,32 @@
+{
+ "runs": 165,
+ "scenarios": 120,
+ "re-runs without the push": 45,
+ "results (base runs)": {
+  "success": 92,
+  "fail": 28
+ },
+ "push changed the result": 10,
+ "events per run (mean)": 18.3,
+ "event types": {
+  "contact": 388,
+  "reach": 233,
+  "descend": 233,
+  "hand_close": 233,
+  "retreat": 233,
+  "lift": 220,
+  "lifted_off": 220,
+  "transport": 220,
+  "falls": 220,
+  "comes_to_rest": 219,
+  "hand_open": 178,
+  "head_tilt": 165,
+  "head_turn": 163,
+  "external_push": 45,
+  "slip": 42,
+  "grasp_missed": 13,
+  "timeout": 1
+ },
+ "readings": 15564,
+ "seconds": 90
+}

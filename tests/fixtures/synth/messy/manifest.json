@@ -1,0 +1,12 @@
+{
+ "manifest_version": "1",
+ "dataset_id": "messy",
+ "domain": "other",
+ "tables": [
+  {
+   "id": "messy",
+   "path": "messy.jsonl"
+  }
+ ],
+ "adapter": "plan:reading_plan.json"
+}

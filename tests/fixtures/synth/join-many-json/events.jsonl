@@ -1,0 +1,12 @@
+{"run": "r0", "event": "start", "at": 2}
+{"run": "r0", "event": "peak", "at": 9}
+{"run": "r0", "event": "stop", "at": 15}
+{"run": "r1", "event": "start", "at": 2}
+{"run": "r1", "event": "peak", "at": 9}
+{"run": "r1", "event": "stop", "at": 15}
+{"run": "r2", "event": "start", "at": 2}
+{"run": "r2", "event": "peak", "at": 9}
+{"run": "r2", "event": "stop", "at": 15}
+{"run": "r3", "event": "start", "at": 2}
+{"run": "r3", "event": "peak", "at": 9}
+{"run": "r3", "event": "stop", "at": 15}

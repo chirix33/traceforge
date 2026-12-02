@@ -1,0 +1,43 @@
+{
+ "manifest_version": "1",
+ "dataset_id": "h2-sim-events",
+ "domain": "humanoid_simulation",
+ "adapter": "h2sim",
+ "description": "Simulated Unitree H2 humanoid (body fixed in place) doing scripted pick-and-place on a shelf in MuJoCo: a robot log of events and object positions per run, with re-runs that leave out a scheduled push",
+ "license": "Generated data released with TraceForge; robot model from unitree_mujoco (BSD 3-Clause, Unitree Robotics), not included",
+ "source_url": "https://github.com/unitreerobotics/unitree_mujoco",
+ "tables": [
+  {
+   "id": "runs",
+   "path": "runs.jsonl"
+  },
+  {
+   "id": "scenes",
+   "path": "scenes.jsonl"
+  },
+  {
+   "id": "variants",
+   "path": "variants.jsonl"
+  }
+ ],
+ "answer_tolerances": [
+  {
+   "quantity": "position_x",
+   "unit": "m",
+   "metric": "absolute",
+   "absolute": 0.005
+  },
+  {
+   "quantity": "position_y",
+   "unit": "m",
+   "metric": "absolute",
+   "absolute": 0.005
+  },
+  {
+   "quantity": "position_z",
+   "unit": "m",
+   "metric": "absolute",
+   "absolute": 0.005
+  }
+ ]
+}

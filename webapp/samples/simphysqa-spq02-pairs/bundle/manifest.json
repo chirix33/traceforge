@@ -1,0 +1,19 @@
+{
+  "manifest_version": "1",
+  "dataset_id": "simphysqa-spq02-pairs",
+  "domain": "physics_simulation",
+  "adapter": "simphysqa",
+  "description": "SimPhysQA SPQ02 matched-omission pairs with their parent trajectory groups",
+  "license": "CC-BY-4.0 (rights-holder Kaushik Roy; see the release's LICENSE.md)",
+  "source_url": "https://github.com/chirix33/simphysqa",
+  "tables": [
+    {
+      "id": "records",
+      "path": "records.jsonl"
+    },
+    {
+      "id": "pairs",
+      "path": "pairs.json"
+    }
+  ]
+}

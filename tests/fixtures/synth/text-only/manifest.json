@@ -1,0 +1,18 @@
+{
+ "manifest_version": "1",
+ "dataset_id": "text-only",
+ "domain": "other",
+ "tables": [
+  {
+   "id": "index",
+   "path": "index.csv"
+  }
+ ],
+ "documents": [
+  {
+   "path": "docs",
+   "pattern": "*.txt"
+  }
+ ],
+ "adapter": "plan:reading_plan.json"
+}

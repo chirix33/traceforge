@@ -1,0 +1,72 @@
+{
+ "generator": "h2sim-bundle/1.0",
+ "command": "h2sim/.venv/Scripts/python.exe h2sim/scripts/generate.py traceforge/bundles/h2-sim-events --scenarios 120",
+ "python": "3.14.7",
+ "packages": {
+  "mujoco": "4.0.1",
+  "mink": "1.4.0",
+  "numpy": "2.5.5"
+ },
+ "robot_model": "unitree_mujoco unitree_robots/h2, commit 1eb6642 (2026-09-07), floating base removed",
+ "parameters": {
+  "scenarios": 120,
+  "seed": 20261123,
+  "log_start": "2026-11-23T09:00:00+00:00",
+  "test_split": "every fourth scenario",
+  "objects": {
+   "cup": {
+    "shape": "cylinder",
+    "size_m": [
+     0.03,
+     0.045
+    ],
+    "mass_kg": 0.15
+   },
+   "block": {
+    "shape": "box",
+    "size_m": [
+     0.025,
+     0.025
+    ],
+    "mass_kg": 0.1
+   },
+   "can": {
+    "shape": "cylinder",
+    "size_m": [
+     0.033,
+     0.045
+    ],
+    "mass_kg": 0.3
+   }
+  },
+  "start_x_m": [
+   0.34,
+   0.38
+  ],
+  "start_abs_y_m": [
+   0.05,
+   0.1
+  ],
+  "second_arm_delays_s": [
+   0.0,
+   0.4,
+   0.8
+  ],
+  "p_both_arms": 0.4,
+  "p_weak_grip": 0.4,
+  "p_push": 0.4,
+  "push_onset_s": [
+   2.6,
+   3.4
+  ],
+  "push_force_N": 60.0,
+  "push_duration_s": 0.15,
+  "aim_noise_m": 0.006,
+  "grasp_radius_m": 0.03,
+  "grasp_height_m": 0.05,
+  "spontaneous_slip": 0.35,
+  "slip_error_rad": 0.05,
+  "readings_every_s": 0.25,
+  "max_run_s": 10.0
+ }
+}

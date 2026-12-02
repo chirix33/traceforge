@@ -1,0 +1,22 @@
+{
+  "manifest_version": "1",
+  "dataset_id": "chronocti-eval",
+  "domain": "cti",
+  "adapter": "chronocti",
+  "description": "ChronoCTI curated CTI report set for evaluation with gold temporal relations",
+  "license": "Apache-2.0 (ChronoCTI repository); report texts are third-party web articles",
+  "source_url": "https://arxiv.org/abs/2401.01883",
+  "tables": [
+    {
+      "id": "relations",
+      "path": "temporal_relation_dataset.xlsx",
+      "sheet": "Sheet1"
+    }
+  ],
+  "documents": [
+    {
+      "path": "reports",
+      "pattern": "*.md"
+    }
+  ]
+}

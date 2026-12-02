@@ -1,0 +1,11 @@
+{
+ "manifest_version": "1",
+ "dataset_id": "names",
+ "domain": "other",
+ "tables": [
+  {
+   "id": "p",
+   "path": "p.jsonl"
+  }
+ ]
+}

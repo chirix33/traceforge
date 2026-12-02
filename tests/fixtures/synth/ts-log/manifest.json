@@ -1,0 +1,20 @@
+{
+ "manifest_version": "1",
+ "dataset_id": "ts-log",
+ "domain": "other",
+ "tables": [
+  {
+   "id": "hosts",
+   "path": "hosts.jsonl"
+  }
+ ],
+ "adapter": "plan:reading_plan.json",
+ "answer_tolerances": [
+  {
+   "quantity": "cpu",
+   "unit": "%",
+   "metric": "absolute",
+   "absolute": 0.5
+  }
+ ]
+}

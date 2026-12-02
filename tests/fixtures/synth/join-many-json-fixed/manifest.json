@@ -1,0 +1,16 @@
+{
+ "manifest_version": "1",
+ "dataset_id": "join-many-json-fixed",
+ "domain": "other",
+ "tables": [
+  {
+   "id": "runs",
+   "path": "runs.jsonl"
+  },
+  {
+   "id": "events",
+   "path": "events.jsonl"
+  }
+ ],
+ "adapter": "plan:reading_plan.json"
+}

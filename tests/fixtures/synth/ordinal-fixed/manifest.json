@@ -1,0 +1,12 @@
+{
+ "manifest_version": "1",
+ "dataset_id": "ordinal-fixed",
+ "domain": "other",
+ "tables": [
+  {
+   "id": "sessions",
+   "path": "sessions.jsonl"
+  }
+ ],
+ "adapter": "plan:reading_plan.json"
+}

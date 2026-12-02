@@ -1,0 +1,48 @@
+.venv
+.pytest_cache
+__pycache__
+
+# AI Agent files
+.claude
+.agents
+
+# TraceForge
+runs/
+# Bundles stay local, except the two simulated datasets released with the paper
+# (CC-BY-4.0, see bundles/README.md). SimPhysQA and ChronoCTI stay out.
+bundles/*
+!bundles/README.md
+!bundles/simglucose-t1d/
+!bundles/h2-sim-events/
+# Secrets (API keys)
+.env
+.env.*
+!.env.example
+
+skills-lock.json
+
+expert_review_work/
+paper/NOTES.md
+
+# Figure 1 source app (React + Vite); only its exported PDF/PNG in paper/figures/ matter
+paper/figure1-app/
+paper/figure1-app/node_modules/
+paper/figure1-app/dist/
+
+rough_design_notes.md
+
+# Internal notes stay local; only the released dataset's note is public
+docs/*
+!docs/research/
+docs/research/*
+!docs/research/simglucose-bundle.md
+
+paper/
+webapp/CORE-CHANGES.md
+webapp/PRODUCT.md
+datasets/h2sim-gen/checks/
+# Python packaging leftovers (pip install)
+build/
+*.egg-info/
+
+.impeccable/

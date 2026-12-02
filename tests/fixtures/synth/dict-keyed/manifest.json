@@ -1,0 +1,12 @@
+{
+ "manifest_version": "1",
+ "dataset_id": "dict-keyed",
+ "domain": "other",
+ "tables": [
+  {
+   "id": "trials",
+   "path": "trials.jsonl"
+  }
+ ],
+ "adapter": "plan:reading_plan.json"
+}

@@ -1,0 +1,43 @@
+{
+  "manifest_version": "1",
+  "dataset_id": "simglucose-t1d",
+  "domain": "health_simulation",
+  "adapter": "simglucose",
+  "description": "Simulated type 1 diabetes days from simglucose (UVA/Padova 2008 model reimplementation): CGM readings, true glucose, meals and insulin, with matched runs that omit one bolus",
+  "license": "MIT (simglucose, Copyright (c) 2017 Jinyu Xie); generated data released with TraceForge",
+  "source_url": "https://github.com/jxx123/simglucose",
+  "tables": [
+    {
+      "id": "runs",
+      "path": "runs.jsonl"
+    },
+    {
+      "id": "patients",
+      "path": "patients.jsonl"
+    },
+    {
+      "id": "variants",
+      "path": "variants.jsonl"
+    }
+  ],
+  "answer_tolerances": [
+    {
+      "quantity": "sensor_glucose",
+      "unit": "mg/dL",
+      "metric": "absolute",
+      "absolute": 5.0
+    },
+    {
+      "quantity": "interstitial_glucose",
+      "unit": "mg/dL",
+      "metric": "absolute",
+      "absolute": 5.0
+    },
+    {
+      "quantity": "plasma_glucose",
+      "unit": "mg/dL",
+      "metric": "absolute",
+      "absolute": 5.0
+    }
+  ]
+}

@@ -1,0 +1,2487 @@
+[
+ {
+  "trial": {
+   "id": "T0",
+   "split": "train"
+  },
+  "rig": {
+   "sensors": {
+    "north": {
+     "meta": {
+      "model": "X1",
+      "calib": {
+       "offset": 0.1
+      }
+     },
+     "samples": [
+      {
+       "at": {
+        "sec": 0.0
+       },
+       "reading": {
+        "value": 1.0032,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 0.25
+       },
+       "reading": {
+        "value": 1.1015,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 0.5
+       },
+       "reading": {
+        "value": 1.2065,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 0.75
+       },
+       "reading": {
+        "value": 1.3007,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 1.0
+       },
+       "reading": {
+        "value": 1.4054,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 1.25
+       },
+       "reading": {
+        "value": 1.5037,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 1.5
+       },
+       "reading": {
+        "value": 1.6006,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 1.75
+       },
+       "reading": {
+        "value": 1.7051,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 2.0
+       },
+       "reading": {
+        "value": 1.8004,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 2.25
+       },
+       "reading": {
+        "value": 1.9043,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 2.5
+       },
+       "reading": {
+        "value": 2.0007,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 2.75
+       },
+       "reading": {
+        "value": 2.1009,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 3.0
+       },
+       "reading": {
+        "value": 2.2042,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 3.25
+       },
+       "reading": {
+        "value": 2.3083,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 3.5
+       },
+       "reading": {
+        "value": 2.4012,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 3.75
+       },
+       "reading": {
+        "value": 2.5022,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 4.0
+       },
+       "reading": {
+        "value": 2.6063,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 4.25
+       },
+       "reading": {
+        "value": 2.7095,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 4.5
+       },
+       "reading": {
+        "value": 2.8058,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 4.75
+       },
+       "reading": {
+        "value": 2.904,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 5.0
+       },
+       "reading": {
+        "value": 3.0098,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 5.25
+       },
+       "reading": {
+        "value": 3.1005,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 5.5
+       },
+       "reading": {
+        "value": 3.2086,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 5.75
+       },
+       "reading": {
+        "value": 3.3029,
+        "unit": "V"
+       }
+      }
+     ]
+    },
+    "south": {
+     "meta": {
+      "model": "X1",
+      "calib": {
+       "offset": 0.1
+      }
+     },
+     "samples": [
+      {
+       "at": {
+        "sec": 0.0
+       },
+       "reading": {
+        "value": 1.0014,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 0.25
+       },
+       "reading": {
+        "value": 1.1012,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 0.5
+       },
+       "reading": {
+        "value": 1.2031,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 0.75
+       },
+       "reading": {
+        "value": 1.3082,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 1.0
+       },
+       "reading": {
+        "value": 1.4018,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 1.25
+       },
+       "reading": {
+        "value": 1.5058,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 1.5
+       },
+       "reading": {
+        "value": 1.6064,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 1.75
+       },
+       "reading": {
+        "value": 1.7037,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 2.0
+       },
+       "reading": {
+        "value": 1.8055,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 2.25
+       },
+       "reading": {
+        "value": 1.9006,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 2.5
+       },
+       "reading": {
+        "value": 2.0006,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 2.75
+       },
+       "reading": {
+        "value": 2.1021,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 3.0
+       },
+       "reading": {
+        "value": 2.2068,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 3.25
+       },
+       "reading": {
+        "value": 2.3043,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 3.5
+       },
+       "reading": {
+        "value": 2.4031,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 3.75
+       },
+       "reading": {
+        "value": 2.5059,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 4.0
+       },
+       "reading": {
+        "value": 2.6045,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 4.25
+       },
+       "reading": {
+        "value": 2.703,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 4.5
+       },
+       "reading": {
+        "value": 2.8079,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 4.75
+       },
+       "reading": {
+        "value": 2.907,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 5.0
+       },
+       "reading": {
+        "value": 3.0024,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 5.25
+       },
+       "reading": {
+        "value": 3.1057,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 5.5
+       },
+       "reading": {
+        "value": 3.2053,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 5.75
+       },
+       "reading": {
+        "value": 3.3088,
+        "unit": "V"
+       }
+      }
+     ]
+    }
+   }
+  },
+  "log": {
+   "phases": [
+    {
+     "name": "warmup",
+     "events": [
+      {
+       "kind": "heater_on",
+       "at": 0.5,
+       "params": [
+        {
+         "k": "power",
+         "v": 20,
+         "u": "W"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "run",
+     "events": [
+      {
+       "kind": "load_applied",
+       "at": 2.0,
+       "params": []
+      },
+      {
+       "kind": "heater_off",
+       "at": 4.0,
+       "params": []
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "trial": {
+   "id": "T1",
+   "split": "train"
+  },
+  "rig": {
+   "sensors": {
+    "north": {
+     "meta": {
+      "model": "X1",
+      "calib": {
+       "offset": 0.1
+      }
+     },
+     "samples": [
+      {
+       "at": {
+        "sec": 0.0
+       },
+       "reading": {
+        "value": 1.0073,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 0.25
+       },
+       "reading": {
+        "value": 1.1029,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 0.5
+       },
+       "reading": {
+        "value": 1.2098,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 0.75
+       },
+       "reading": {
+        "value": 1.3012,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 1.0
+       },
+       "reading": {
+        "value": 1.4042,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 1.25
+       },
+       "reading": {
+        "value": 1.5076,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 1.5
+       },
+       "reading": {
+        "value": 1.6015,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 1.75
+       },
+       "reading": {
+        "value": 1.7049,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 2.0
+       },
+       "reading": {
+        "value": 1.8004,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 2.25
+       },
+       "reading": {
+        "value": 1.9067,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 2.5
+       },
+       "reading": {
+        "value": 2.0076,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 2.75
+       },
+       "reading": {
+        "value": 2.1057,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 3.0
+       },
+       "reading": {
+        "value": 2.2088,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 3.25
+       },
+       "reading": {
+        "value": 2.3031,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 3.5
+       },
+       "reading": {
+        "value": 2.407,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 3.75
+       },
+       "reading": {
+        "value": 2.5059,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 4.0
+       },
+       "reading": {
+        "value": 2.6058,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 4.25
+       },
+       "reading": {
+        "value": 2.7046,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 4.5
+       },
+       "reading": {
+        "value": 2.8084,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 4.75
+       },
+       "reading": {
+        "value": 2.9094,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 5.0
+       },
+       "reading": {
+        "value": 3.0047,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 5.25
+       },
+       "reading": {
+        "value": 3.1066,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 5.5
+       },
+       "reading": {
+        "value": 3.2006,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 5.75
+       },
+       "reading": {
+        "value": 3.307,
+        "unit": "V"
+       }
+      }
+     ]
+    },
+    "south": {
+     "meta": {
+      "model": "X1",
+      "calib": {
+       "offset": 0.1
+      }
+     },
+     "samples": [
+      {
+       "at": {
+        "sec": 0.0
+       },
+       "reading": {
+        "value": 1.0065,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 0.25
+       },
+       "reading": {
+        "value": 1.1099,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 0.5
+       },
+       "reading": {
+        "value": 1.2082,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 0.75
+       },
+       "reading": {
+        "value": 1.3028,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 1.0
+       },
+       "reading": {
+        "value": 1.4039,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 1.25
+       },
+       "reading": {
+        "value": 1.5067,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 1.5
+       },
+       "reading": {
+        "value": 1.6002,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 1.75
+       },
+       "reading": {
+        "value": 1.7046,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 2.0
+       },
+       "reading": {
+        "value": 1.8017,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 2.25
+       },
+       "reading": {
+        "value": 1.9012,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 2.5
+       },
+       "reading": {
+        "value": 2.0006,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 2.75
+       },
+       "reading": {
+        "value": 2.1077,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 3.0
+       },
+       "reading": {
+        "value": 2.2013,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 3.25
+       },
+       "reading": {
+        "value": 2.3025,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 3.5
+       },
+       "reading": {
+        "value": 2.4039,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 3.75
+       },
+       "reading": {
+        "value": 2.5087,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 4.0
+       },
+       "reading": {
+        "value": 2.6008,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 4.25
+       },
+       "reading": {
+        "value": 2.7045,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 4.5
+       },
+       "reading": {
+        "value": 2.8055,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 4.75
+       },
+       "reading": {
+        "value": 2.9088,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 5.0
+       },
+       "reading": {
+        "value": 3.0082,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 5.25
+       },
+       "reading": {
+        "value": 3.1086,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 5.5
+       },
+       "reading": {
+        "value": 3.2028,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 5.75
+       },
+       "reading": {
+        "value": 3.3042,
+        "unit": "V"
+       }
+      }
+     ]
+    }
+   }
+  },
+  "log": {
+   "phases": [
+    {
+     "name": "warmup",
+     "events": [
+      {
+       "kind": "heater_on",
+       "at": 0.5,
+       "params": [
+        {
+         "k": "power",
+         "v": 20,
+         "u": "W"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "run",
+     "events": [
+      {
+       "kind": "load_applied",
+       "at": 2.0,
+       "params": []
+      },
+      {
+       "kind": "heater_off",
+       "at": 4.0,
+       "params": []
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "trial": {
+   "id": "T2",
+   "split": "train"
+  },
+  "rig": {
+   "sensors": {
+    "north": {
+     "meta": {
+      "model": "X1",
+      "calib": {
+       "offset": 0.1
+      }
+     },
+     "samples": [
+      {
+       "at": {
+        "sec": 0.0
+       },
+       "reading": {
+        "value": 1.0036,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 0.25
+       },
+       "reading": {
+        "value": 1.1088,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 0.5
+       },
+       "reading": {
+        "value": 1.2096,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 0.75
+       },
+       "reading": {
+        "value": 1.3015,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 1.0
+       },
+       "reading": {
+        "value": 1.4018,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 1.25
+       },
+       "reading": {
+        "value": 1.5023,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 1.5
+       },
+       "reading": {
+        "value": 1.6023,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 1.75
+       },
+       "reading": {
+        "value": 1.7048,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 2.0
+       },
+       "reading": {
+        "value": 1.8059,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 2.25
+       },
+       "reading": {
+        "value": 1.9026,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 2.5
+       },
+       "reading": {
+        "value": 2.0,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 2.75
+       },
+       "reading": {
+        "value": 2.1042,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 3.0
+       },
+       "reading": {
+        "value": 2.2037,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 3.25
+       },
+       "reading": {
+        "value": 2.3057,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 3.5
+       },
+       "reading": {
+        "value": 2.4095,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 3.75
+       },
+       "reading": {
+        "value": 2.5069,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 4.0
+       },
+       "reading": {
+        "value": 2.6052,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 4.25
+       },
+       "reading": {
+        "value": 2.7062,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 4.5
+       },
+       "reading": {
+        "value": 2.8068,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 4.75
+       },
+       "reading": {
+        "value": 2.9005,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 5.0
+       },
+       "reading": {
+        "value": 3.009,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 5.25
+       },
+       "reading": {
+        "value": 3.1078,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 5.5
+       },
+       "reading": {
+        "value": 3.2087,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 5.75
+       },
+       "reading": {
+        "value": 3.308,
+        "unit": "V"
+       }
+      }
+     ]
+    },
+    "south": {
+     "meta": {
+      "model": "X1",
+      "calib": {
+       "offset": 0.1
+      }
+     },
+     "samples": [
+      {
+       "at": {
+        "sec": 0.0
+       },
+       "reading": {
+        "value": 1.0039,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 0.25
+       },
+       "reading": {
+        "value": 1.104,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 0.5
+       },
+       "reading": {
+        "value": 1.201,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 0.75
+       },
+       "reading": {
+        "value": 1.3063,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 1.0
+       },
+       "reading": {
+        "value": 1.4006,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 1.25
+       },
+       "reading": {
+        "value": 1.5007,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 1.5
+       },
+       "reading": {
+        "value": 1.6021,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 1.75
+       },
+       "reading": {
+        "value": 1.7016,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 2.0
+       },
+       "reading": {
+        "value": 1.8034,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 2.25
+       },
+       "reading": {
+        "value": 1.9005,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 2.5
+       },
+       "reading": {
+        "value": 2.0,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 2.75
+       },
+       "reading": {
+        "value": 2.1015,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 3.0
+       },
+       "reading": {
+        "value": 2.201,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 3.25
+       },
+       "reading": {
+        "value": 2.3036,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 3.5
+       },
+       "reading": {
+        "value": 2.4003,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 3.75
+       },
+       "reading": {
+        "value": 2.5087,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 4.0
+       },
+       "reading": {
+        "value": 2.6061,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 4.25
+       },
+       "reading": {
+        "value": 2.7015,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 4.5
+       },
+       "reading": {
+        "value": 2.8025,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 4.75
+       },
+       "reading": {
+        "value": 2.9035,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 5.0
+       },
+       "reading": {
+        "value": 3.0036,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 5.25
+       },
+       "reading": {
+        "value": 3.1012,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 5.5
+       },
+       "reading": {
+        "value": 3.2085,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 5.75
+       },
+       "reading": {
+        "value": 3.3099,
+        "unit": "V"
+       }
+      }
+     ]
+    }
+   }
+  },
+  "log": {
+   "phases": [
+    {
+     "name": "warmup",
+     "events": [
+      {
+       "kind": "heater_on",
+       "at": 0.5,
+       "params": [
+        {
+         "k": "power",
+         "v": 20,
+         "u": "W"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "run",
+     "events": [
+      {
+       "kind": "load_applied",
+       "at": 2.0,
+       "params": []
+      },
+      {
+       "kind": "heater_off",
+       "at": 4.0,
+       "params": []
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "trial": {
+   "id": "T3",
+   "split": "train"
+  },
+  "rig": {
+   "sensors": {
+    "north": {
+     "meta": {
+      "model": "X1",
+      "calib": {
+       "offset": 0.1
+      }
+     },
+     "samples": [
+      {
+       "at": {
+        "sec": 0.0
+       },
+       "reading": {
+        "value": 1.0047,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 0.25
+       },
+       "reading": {
+        "value": 1.1048,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 0.5
+       },
+       "reading": {
+        "value": 1.2009,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 0.75
+       },
+       "reading": {
+        "value": 1.301,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 1.0
+       },
+       "reading": {
+        "value": 1.4034,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 1.25
+       },
+       "reading": {
+        "value": 1.5026,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 1.5
+       },
+       "reading": {
+        "value": 1.6083,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 1.75
+       },
+       "reading": {
+        "value": 1.7016,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 2.0
+       },
+       "reading": {
+        "value": 1.8002,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 2.25
+       },
+       "reading": {
+        "value": 1.9095,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 2.5
+       },
+       "reading": {
+        "value": 2.0053,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 2.75
+       },
+       "reading": {
+        "value": 2.1015,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 3.0
+       },
+       "reading": {
+        "value": 2.2054,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 3.25
+       },
+       "reading": {
+        "value": 2.3003,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 3.5
+       },
+       "reading": {
+        "value": 2.4053,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 3.75
+       },
+       "reading": {
+        "value": 2.5098,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 4.0
+       },
+       "reading": {
+        "value": 2.6086,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 4.25
+       },
+       "reading": {
+        "value": 2.707,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 4.5
+       },
+       "reading": {
+        "value": 2.8026,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 4.75
+       },
+       "reading": {
+        "value": 2.9037,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 5.0
+       },
+       "reading": {
+        "value": 3.0017,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 5.25
+       },
+       "reading": {
+        "value": 3.1077,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 5.5
+       },
+       "reading": {
+        "value": 3.2053,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 5.75
+       },
+       "reading": {
+        "value": 3.3078,
+        "unit": "V"
+       }
+      }
+     ]
+    },
+    "south": {
+     "meta": {
+      "model": "X1",
+      "calib": {
+       "offset": 0.1
+      }
+     },
+     "samples": [
+      {
+       "at": {
+        "sec": 0.0
+       },
+       "reading": {
+        "value": 1.0033,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 0.25
+       },
+       "reading": {
+        "value": 1.1022,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 0.5
+       },
+       "reading": {
+        "value": 1.2081,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 0.75
+       },
+       "reading": {
+        "value": 1.3098,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 1.0
+       },
+       "reading": {
+        "value": 1.4085,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 1.25
+       },
+       "reading": {
+        "value": 1.5081,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 1.5
+       },
+       "reading": {
+        "value": 1.6082,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 1.75
+       },
+       "reading": {
+        "value": 1.7074,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 2.0
+       },
+       "reading": {
+        "value": 1.8023,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 2.25
+       },
+       "reading": {
+        "value": 1.9052,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 2.5
+       },
+       "reading": {
+        "value": 2.0036,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 2.75
+       },
+       "reading": {
+        "value": 2.1003,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 3.0
+       },
+       "reading": {
+        "value": 2.2003,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 3.25
+       },
+       "reading": {
+        "value": 2.3028,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 3.5
+       },
+       "reading": {
+        "value": 2.4026,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 3.75
+       },
+       "reading": {
+        "value": 2.5069,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 4.0
+       },
+       "reading": {
+        "value": 2.6096,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 4.25
+       },
+       "reading": {
+        "value": 2.7045,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 4.5
+       },
+       "reading": {
+        "value": 2.8094,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 4.75
+       },
+       "reading": {
+        "value": 2.9099,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 5.0
+       },
+       "reading": {
+        "value": 3.0096,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 5.25
+       },
+       "reading": {
+        "value": 3.1036,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 5.5
+       },
+       "reading": {
+        "value": 3.2022,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 5.75
+       },
+       "reading": {
+        "value": 3.3023,
+        "unit": "V"
+       }
+      }
+     ]
+    }
+   }
+  },
+  "log": {
+   "phases": [
+    {
+     "name": "warmup",
+     "events": [
+      {
+       "kind": "heater_on",
+       "at": 0.5,
+       "params": [
+        {
+         "k": "power",
+         "v": 20,
+         "u": "W"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "run",
+     "events": [
+      {
+       "kind": "load_applied",
+       "at": 2.0,
+       "params": []
+      },
+      {
+       "kind": "heater_off",
+       "at": 4.0,
+       "params": []
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "trial": {
+   "id": "T4",
+   "split": "test"
+  },
+  "rig": {
+   "sensors": {
+    "north": {
+     "meta": {
+      "model": "X1",
+      "calib": {
+       "offset": 0.1
+      }
+     },
+     "samples": [
+      {
+       "at": {
+        "sec": 0.0
+       },
+       "reading": {
+        "value": 1.002,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 0.25
+       },
+       "reading": {
+        "value": 1.102,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 0.5
+       },
+       "reading": {
+        "value": 1.2062,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 0.75
+       },
+       "reading": {
+        "value": 1.309,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 1.0
+       },
+       "reading": {
+        "value": 1.4084,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 1.25
+       },
+       "reading": {
+        "value": 1.5048,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 1.5
+       },
+       "reading": {
+        "value": 1.6065,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 1.75
+       },
+       "reading": {
+        "value": 1.708,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 2.0
+       },
+       "reading": {
+        "value": 1.8008,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 2.25
+       },
+       "reading": {
+        "value": 1.9066,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 2.5
+       },
+       "reading": {
+        "value": 2.0091,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 2.75
+       },
+       "reading": {
+        "value": 2.1078,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 3.0
+       },
+       "reading": {
+        "value": 2.2075,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 3.25
+       },
+       "reading": {
+        "value": 2.3048,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 3.5
+       },
+       "reading": {
+        "value": 2.4018,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 3.75
+       },
+       "reading": {
+        "value": 2.5079,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 4.0
+       },
+       "reading": {
+        "value": 2.6033,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 4.25
+       },
+       "reading": {
+        "value": 2.708,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 4.5
+       },
+       "reading": {
+        "value": 2.8097,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 4.75
+       },
+       "reading": {
+        "value": 2.904,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 5.0
+       },
+       "reading": {
+        "value": 3.004,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 5.25
+       },
+       "reading": {
+        "value": 3.1095,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 5.5
+       },
+       "reading": {
+        "value": 3.2072,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 5.75
+       },
+       "reading": {
+        "value": 3.3017,
+        "unit": "V"
+       }
+      }
+     ]
+    },
+    "south": {
+     "meta": {
+      "model": "X1",
+      "calib": {
+       "offset": 0.1
+      }
+     },
+     "samples": [
+      {
+       "at": {
+        "sec": 0.0
+       },
+       "reading": {
+        "value": 1.0013,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 0.25
+       },
+       "reading": {
+        "value": 1.1015,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 0.5
+       },
+       "reading": {
+        "value": 1.209,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 0.75
+       },
+       "reading": {
+        "value": 1.3081,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 1.0
+       },
+       "reading": {
+        "value": 1.4015,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 1.25
+       },
+       "reading": {
+        "value": 1.5083,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 1.5
+       },
+       "reading": {
+        "value": 1.6098,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 1.75
+       },
+       "reading": {
+        "value": 1.7066,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 2.0
+       },
+       "reading": {
+        "value": 1.8035,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 2.25
+       },
+       "reading": {
+        "value": 1.9055,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 2.5
+       },
+       "reading": {
+        "value": 2.0013,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 2.75
+       },
+       "reading": {
+        "value": 2.1001,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 3.0
+       },
+       "reading": {
+        "value": 2.2097,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 3.25
+       },
+       "reading": {
+        "value": 2.3065,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 3.5
+       },
+       "reading": {
+        "value": 2.4053,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 3.75
+       },
+       "reading": {
+        "value": 2.5093,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 4.0
+       },
+       "reading": {
+        "value": 2.6043,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 4.25
+       },
+       "reading": {
+        "value": 2.7087,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 4.5
+       },
+       "reading": {
+        "value": 2.8083,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 4.75
+       },
+       "reading": {
+        "value": 2.9021,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 5.0
+       },
+       "reading": {
+        "value": 3.0025,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 5.25
+       },
+       "reading": {
+        "value": 3.1029,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 5.5
+       },
+       "reading": {
+        "value": 3.2024,
+        "unit": "V"
+       }
+      },
+      {
+       "at": {
+        "sec": 5.75
+       },
+       "reading": {
+        "value": 3.3059,
+        "unit": "V"
+       }
+      }
+     ]
+    }
+   }
+  },
+  "log": {
+   "phases": [
+    {
+     "name": "warmup",
+     "events": [
+      {
+       "kind": "heater_on",
+       "at": 0.5,
+       "params": [
+        {
+         "k": "power",
+         "v": 20,
+         "u": "W"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "run",
+     "events": [
+      {
+       "kind": "load_applied",
+       "at": 2.0,
+       "params": []
+      },
+      {
+       "kind": "heater_off",
+       "at": 4.0,
+       "params": []
+      }
+     ]
+    }
+   ]
+  }
+ }
+]

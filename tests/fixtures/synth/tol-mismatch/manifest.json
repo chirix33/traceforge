@@ -1,0 +1,25 @@
+{
+ "manifest_version": "1",
+ "dataset_id": "tol-mismatch",
+ "domain": "other",
+ "tables": [
+  {
+   "id": "s",
+   "path": "s.jsonl"
+  }
+ ],
+ "adapter": "plan:reading_plan.json",
+ "answer_tolerances": [
+  {
+   "quantity": "position",
+   "unit": "mm",
+   "metric": "absolute",
+   "absolute": 5
+  },
+  {
+   "quantity": "postion",
+   "metric": "absolute",
+   "absolute": 0.005
+  }
+ ]
+}

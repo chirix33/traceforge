@@ -1,0 +1,54 @@
+{
+ "records": {
+  "table": "messy",
+  "id": "device"
+ },
+ "episodes": {
+  "key": null,
+  "time_model": "timestamped",
+  "split": "split"
+ },
+ "entities": [
+  {
+   "each": "",
+   "id": "device",
+   "kind": {
+    "const": "device"
+   }
+  }
+ ],
+ "steps": [
+  {
+   "each": "/log/*",
+   "id": "ts",
+   "timestamp": "ts"
+  }
+ ],
+ "observations": [
+  {
+   "each": "/log/*",
+   "entity": "/device",
+   "quantity": {
+    "const": "temperature"
+   },
+   "value": "reading",
+   "unit": {
+    "const": "C"
+   },
+   "step": "ts"
+  }
+ ],
+ "events": [
+  {
+   "each": "/checks/*",
+   "type": {
+    "const": "manual_check"
+   },
+   "label": "note",
+   "step": "ts",
+   "entities": [
+    "/device"
+   ]
+  }
+ ]
+}

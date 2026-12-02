@@ -1,0 +1,172 @@
+{
+ "records": {
+  "table": "records",
+  "id": "sample_id"
+ },
+ "episodes": {
+  "key": "/metadata/base_scenario_id",
+  "time_model": "continuous",
+  "time_unit": "s",
+  "split": "/metadata/split",
+  "context": {
+   "setting": "/input/global_context",
+   "coordinate_convention": "/input/coordinate_convention",
+   "controller": "/input/controller/description"
+  }
+ },
+ "entities": [
+  {
+   "each": "/input/entities/*",
+   "id": "entity_id",
+   "kind": "type"
+  }
+ ],
+ "steps": [
+  {
+   "each": "/input/states/*",
+   "id": "state_id",
+   "index": "step_index",
+   "t": "timestamp",
+   "observed": true
+  },
+  {
+   "each": "/reference/states/*",
+   "id": "state_id",
+   "index": "step_index",
+   "t": "timestamp"
+  }
+ ],
+ "observations": [
+  {
+   "each": "/input/entities/*/properties/*",
+   "entity": "entity_id",
+   "quantity": "name",
+   "value": "value",
+   "unit": "unit",
+   "frame": "frame"
+  },
+  {
+   "each": "/input/states/*/measurements/*",
+   "entity": "entity_id",
+   "quantity": "name",
+   "value": "value",
+   "unit": "unit",
+   "frame": "frame",
+   "step": "../state_id"
+  },
+  {
+   "each": "/reference/states/*/measurements/*",
+   "entity": "entity_id",
+   "quantity": "name",
+   "value": "value",
+   "unit": "unit",
+   "frame": "frame",
+   "step": "../state_id"
+  },
+  {
+   "each": "/input/states/*/relations/*",
+   "entity": "subject_id",
+   "quantity": "predicate",
+   "value": "object_id",
+   "step": "../state_id"
+  },
+  {
+   "each": "/reference/states/*/relations/*",
+   "entity": "subject_id",
+   "quantity": "predicate",
+   "value": "object_id",
+   "step": "../state_id"
+  }
+ ],
+ "events": [
+  {
+   "each": "/input/controller/controls/*",
+   "id_prefix": "control",
+   "type": "channel",
+   "role": {
+    "const": "control"
+   },
+   "entities": [
+    "entity_id"
+   ],
+   "t_start": "start_time",
+   "t_end": "end_time",
+   "scheduled": true,
+   "parameters": [
+    {
+     "each": ".",
+     "name": "channel",
+     "value": "value",
+     "unit": "unit",
+     "frame": "frame",
+     "entity": "entity_id"
+    }
+   ]
+  },
+  {
+   "each": "/input/known_events/*",
+   "id": "event_id",
+   "type": "type",
+   "label": "description",
+   "role": {
+    "path": "type",
+    "map": {
+     "scheduled_intervention": "intervention"
+    },
+    "default": "occurrence"
+   },
+   "t_start": "start_time",
+   "t_end": "end_time",
+   "scheduled": true,
+   "parameters": [
+    {
+     "each": "parameters/*",
+     "name": "name",
+     "value": "value",
+     "unit": "unit",
+     "frame": "frame",
+     "entity": "entity_id"
+    }
+   ]
+  },
+  {
+   "each": "/reference/events/*",
+   "id": "event_id",
+   "id_prefix": "realised/",
+   "type": "type",
+   "label": "description",
+   "role": {
+    "path": "type",
+    "map": {
+     "scheduled_intervention": "intervention"
+    },
+    "default": "occurrence"
+   },
+   "t_start": "start_time",
+   "t_end": "end_time",
+   "parameters": [
+    {
+     "each": "parameters/*",
+     "name": "name",
+     "value": "value",
+     "unit": "unit",
+     "frame": "frame",
+     "entity": "entity_id"
+    }
+   ]
+  }
+ ],
+ "variants": {
+  "table": "pairs",
+  "alternative": "alternative_sample_id",
+  "of": "parent_sample_id",
+  "omitted": "omitted_event_id"
+ },
+ "ignored": {
+  "/input/answer_spec": "the source's own question format and answer targets, not trace facts",
+  "/input/controller/parameters": "controller settings; the adapter does not read them as trace facts either",
+  "/reference/structured_label": "the source's answer key for its own questions",
+  "/metadata/simulation/runtime_environment": "software versions of the simulator run",
+  "/metadata/validation/checks": "the source's own quality checks of the record"
+ }
+}

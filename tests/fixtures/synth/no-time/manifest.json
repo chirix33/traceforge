@@ -1,0 +1,12 @@
+{
+ "manifest_version": "1",
+ "dataset_id": "no-time",
+ "domain": "other",
+ "tables": [
+  {
+   "id": "parts",
+   "path": "parts.csv"
+  }
+ ],
+ "adapter": "plan:reading_plan.json"
+}

@@ -1,0 +1,23 @@
+{
+ "manifest_version": "1",
+ "dataset_id": "xlsx-multi",
+ "domain": "other",
+ "tables": [
+  {
+   "id": "runs",
+   "path": "plant.xlsx",
+   "sheet": "runs"
+  },
+  {
+   "id": "readings",
+   "path": "plant.xlsx",
+   "sheet": "readings"
+  },
+  {
+   "id": "events",
+   "path": "plant.xlsx",
+   "sheet": "events"
+  }
+ ],
+ "adapter": "plan:reading_plan.json"
+}

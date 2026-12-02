@@ -1,0 +1,46 @@
+{
+ "records": {
+  "table": "s",
+  "id": "id"
+ },
+ "episodes": {
+  "key": null,
+  "time_model": "continuous",
+  "time_unit": "s",
+  "split": "split"
+ },
+ "entities": [
+  {
+   "each": "",
+   "id": {
+    "const": "cart"
+   },
+   "kind": {
+    "const": "cart"
+   }
+  }
+ ],
+ "steps": [
+  {
+   "each": "/series/*",
+   "id": "t",
+   "t": "t"
+  }
+ ],
+ "observations": [
+  {
+   "each": "/series/*",
+   "entity": {
+    "const": "cart"
+   },
+   "quantity": {
+    "const": "position"
+   },
+   "value": "pos",
+   "unit": {
+    "const": "m"
+   },
+   "step": "t"
+  }
+ ]
+}

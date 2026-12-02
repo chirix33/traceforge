@@ -1,0 +1,707 @@
+{
+ "plan_version": "traceforge-reading-plan/1.1",
+ "records": {
+  "table": "records",
+  "id": "sample_id",
+  "join": []
+ },
+ "cite": null,
+ "episodes": {
+  "key": {
+   "path": "/metadata/base_scenario_id",
+   "const": null,
+   "pattern": null,
+   "group": 1,
+   "map": null,
+   "default": null
+  },
+  "time_model": "continuous",
+  "time_unit": "s",
+  "split": {
+   "path": "metadata/split",
+   "const": null,
+   "pattern": null,
+   "group": 1,
+   "map": null,
+   "default": null
+  },
+  "document": null,
+  "context": {
+   "global_context": {
+    "path": "input/global_context",
+    "const": null,
+    "pattern": null,
+    "group": 1,
+    "map": null,
+    "default": null
+   },
+   "coordinate_convention": {
+    "path": "input/coordinate_convention",
+    "const": null,
+    "pattern": null,
+    "group": 1,
+    "map": null,
+    "default": null
+   },
+   "domain": {
+    "path": "input/domain",
+    "const": null,
+    "pattern": null,
+    "group": 1,
+    "map": null,
+    "default": null
+   }
+  }
+ },
+ "entities": [
+  {
+   "each": "/input/entities/*",
+   "table": null,
+   "on": null,
+   "id": {
+    "path": "entity_id",
+    "const": null,
+    "pattern": null,
+    "group": 1,
+    "map": null,
+    "default": null
+   },
+   "kind": {
+    "path": "type",
+    "const": null,
+    "pattern": null,
+    "group": 1,
+    "map": null,
+    "default": null
+   },
+   "name": null
+  }
+ ],
+ "steps": [
+  {
+   "each": "/input/states/*",
+   "table": null,
+   "on": null,
+   "id": {
+    "path": "timestamp",
+    "const": null,
+    "pattern": null,
+    "group": 1,
+    "map": null,
+    "default": null
+   },
+   "index": {
+    "path": "step_index",
+    "const": null,
+    "pattern": null,
+    "group": 1,
+    "map": null,
+    "default": null
+   },
+   "t": {
+    "path": "timestamp",
+    "const": null,
+    "pattern": null,
+    "group": 1,
+    "map": null,
+    "default": null
+   },
+   "timestamp": null,
+   "observed": true
+  },
+  {
+   "each": "/reference/states/*",
+   "table": null,
+   "on": null,
+   "id": {
+    "path": "timestamp",
+    "const": null,
+    "pattern": null,
+    "group": 1,
+    "map": null,
+    "default": null
+   },
+   "index": {
+    "path": "step_index",
+    "const": null,
+    "pattern": null,
+    "group": 1,
+    "map": null,
+    "default": null
+   },
+   "t": {
+    "path": "timestamp",
+    "const": null,
+    "pattern": null,
+    "group": 1,
+    "map": null,
+    "default": null
+   },
+   "timestamp": null,
+   "observed": false
+  }
+ ],
+ "observations": [
+  {
+   "each": "/input/states/*/measurements/*",
+   "table": null,
+   "on": null,
+   "entity": {
+    "path": "entity_id",
+    "const": null,
+    "pattern": null,
+    "group": 1,
+    "map": null,
+    "default": null
+   },
+   "quantity": {
+    "path": "name",
+    "const": null,
+    "pattern": null,
+    "group": 1,
+    "map": null,
+    "default": null
+   },
+   "value": {
+    "path": "value",
+    "const": null,
+    "pattern": null,
+    "group": 1,
+    "map": null,
+    "default": null
+   },
+   "unit": {
+    "path": "unit",
+    "const": null,
+    "pattern": null,
+    "group": 1,
+    "map": null,
+    "default": null
+   },
+   "frame": {
+    "path": "frame",
+    "const": null,
+    "pattern": null,
+    "group": 1,
+    "map": null,
+    "default": null
+   },
+   "step": {
+    "path": "../timestamp",
+    "const": null,
+    "pattern": null,
+    "group": 1,
+    "map": null,
+    "default": null
+   }
+  },
+  {
+   "each": "/reference/states/*/measurements/*",
+   "table": null,
+   "on": null,
+   "entity": {
+    "path": "entity_id",
+    "const": null,
+    "pattern": null,
+    "group": 1,
+    "map": null,
+    "default": null
+   },
+   "quantity": {
+    "path": "name",
+    "const": null,
+    "pattern": null,
+    "group": 1,
+    "map": null,
+    "default": null
+   },
+   "value": {
+    "path": "value",
+    "const": null,
+    "pattern": null,
+    "group": 1,
+    "map": null,
+    "default": null
+   },
+   "unit": {
+    "path": "unit",
+    "const": null,
+    "pattern": null,
+    "group": 1,
+    "map": null,
+    "default": null
+   },
+   "frame": {
+    "path": "frame",
+    "const": null,
+    "pattern": null,
+    "group": 1,
+    "map": null,
+    "default": null
+   },
+   "step": {
+    "path": "../timestamp",
+    "const": null,
+    "pattern": null,
+    "group": 1,
+    "map": null,
+    "default": null
+   }
+  },
+  {
+   "each": "/input/entities/*/properties/*",
+   "table": null,
+   "on": null,
+   "entity": {
+    "path": "entity_id",
+    "const": null,
+    "pattern": null,
+    "group": 1,
+    "map": null,
+    "default": null
+   },
+   "quantity": {
+    "path": "name",
+    "const": null,
+    "pattern": null,
+    "group": 1,
+    "map": null,
+    "default": null
+   },
+   "value": {
+    "path": "value",
+    "const": null,
+    "pattern": null,
+    "group": 1,
+    "map": null,
+    "default": null
+   },
+   "unit": {
+    "path": "unit",
+    "const": null,
+    "pattern": null,
+    "group": 1,
+    "map": null,
+    "default": null
+   },
+   "frame": {
+    "path": "frame",
+    "const": null,
+    "pattern": null,
+    "group": 1,
+    "map": null,
+    "default": null
+   },
+   "step": null
+  },
+  {
+   "each": "/input/controller/parameters/*",
+   "table": null,
+   "on": null,
+   "entity": {
+    "path": "entity_id",
+    "const": null,
+    "pattern": null,
+    "group": 1,
+    "map": null,
+    "default": null
+   },
+   "quantity": {
+    "path": "name",
+    "const": null,
+    "pattern": null,
+    "group": 1,
+    "map": null,
+    "default": null
+   },
+   "value": {
+    "path": "value",
+    "const": null,
+    "pattern": null,
+    "group": 1,
+    "map": null,
+    "default": null
+   },
+   "unit": {
+    "path": "unit",
+    "const": null,
+    "pattern": null,
+    "group": 1,
+    "map": null,
+    "default": null
+   },
+   "frame": {
+    "path": "frame",
+    "const": null,
+    "pattern": null,
+    "group": 1,
+    "map": null,
+    "default": null
+   },
+   "step": null
+  }
+ ],
+ "events": [
+  {
+   "each": "/input/known_events/*",
+   "table": null,
+   "on": null,
+   "id": {
+    "path": "event_id",
+    "const": null,
+    "pattern": null,
+    "group": 1,
+    "map": null,
+    "default": null
+   },
+   "id_prefix": "known:",
+   "type": {
+    "path": "type",
+    "const": null,
+    "pattern": null,
+    "group": 1,
+    "map": null,
+    "default": null
+   },
+   "label": {
+    "path": "description",
+    "const": null,
+    "pattern": null,
+    "group": 1,
+    "map": null,
+    "default": null
+   },
+   "role": {
+    "path": null,
+    "const": "intervention",
+    "pattern": null,
+    "group": 1,
+    "map": null,
+    "default": null
+   },
+   "entities": [],
+   "step": null,
+   "end_step": null,
+   "t_start": {
+    "path": "start_time",
+    "const": null,
+    "pattern": null,
+    "group": 1,
+    "map": null,
+    "default": null
+   },
+   "t_end": {
+    "path": "end_time",
+    "const": null,
+    "pattern": null,
+    "group": 1,
+    "map": null,
+    "default": null
+   },
+   "scheduled": true,
+   "parameters": [
+    {
+     "each": "parameters/*",
+     "name": {
+      "path": "name",
+      "const": null,
+      "pattern": null,
+      "group": 1,
+      "map": null,
+      "default": null
+     },
+     "value": {
+      "path": "value",
+      "const": null,
+      "pattern": null,
+      "group": 1,
+      "map": null,
+      "default": null
+     },
+     "unit": {
+      "path": "unit",
+      "const": null,
+      "pattern": null,
+      "group": 1,
+      "map": null,
+      "default": null
+     },
+     "frame": {
+      "path": "frame",
+      "const": null,
+      "pattern": null,
+      "group": 1,
+      "map": null,
+      "default": null
+     },
+     "entity": {
+      "path": "entity_id",
+      "const": null,
+      "pattern": null,
+      "group": 1,
+      "map": null,
+      "default": null
+     }
+    }
+   ]
+  },
+  {
+   "each": "/input/controller/controls/*",
+   "table": null,
+   "on": null,
+   "id": {
+    "path": "entity_id",
+    "const": null,
+    "pattern": null,
+    "group": 1,
+    "map": null,
+    "default": null
+   },
+   "id_prefix": "control:",
+   "type": {
+    "path": "channel",
+    "const": null,
+    "pattern": null,
+    "group": 1,
+    "map": null,
+    "default": null
+   },
+   "label": {
+    "path": "interpolation",
+    "const": null,
+    "pattern": null,
+    "group": 1,
+    "map": null,
+    "default": null
+   },
+   "role": {
+    "path": null,
+    "const": "control",
+    "pattern": null,
+    "group": 1,
+    "map": null,
+    "default": null
+   },
+   "entities": [
+    {
+     "path": "entity_id",
+     "const": null,
+     "pattern": null,
+     "group": 1,
+     "map": null,
+     "default": null
+    }
+   ],
+   "step": null,
+   "end_step": null,
+   "t_start": {
+    "path": "start_time",
+    "const": null,
+    "pattern": null,
+    "group": 1,
+    "map": null,
+    "default": null
+   },
+   "t_end": {
+    "path": "end_time",
+    "const": null,
+    "pattern": null,
+    "group": 1,
+    "map": null,
+    "default": null
+   },
+   "scheduled": true,
+   "parameters": [
+    {
+     "each": ".",
+     "name": {
+      "path": "channel",
+      "const": null,
+      "pattern": null,
+      "group": 1,
+      "map": null,
+      "default": null
+     },
+     "value": {
+      "path": "value",
+      "const": null,
+      "pattern": null,
+      "group": 1,
+      "map": null,
+      "default": null
+     },
+     "unit": {
+      "path": "unit",
+      "const": null,
+      "pattern": null,
+      "group": 1,
+      "map": null,
+      "default": null
+     },
+     "frame": {
+      "path": "frame",
+      "const": null,
+      "pattern": null,
+      "group": 1,
+      "map": null,
+      "default": null
+     },
+     "entity": {
+      "path": "entity_id",
+      "const": null,
+      "pattern": null,
+      "group": 1,
+      "map": null,
+      "default": null
+     }
+    }
+   ]
+  },
+  {
+   "each": "/reference/events/*",
+   "table": null,
+   "on": null,
+   "id": {
+    "path": "event_id",
+    "const": null,
+    "pattern": null,
+    "group": 1,
+    "map": null,
+    "default": null
+   },
+   "id_prefix": "reference:",
+   "type": {
+    "path": "type",
+    "const": null,
+    "pattern": null,
+    "group": 1,
+    "map": null,
+    "default": null
+   },
+   "label": {
+    "path": "description",
+    "const": null,
+    "pattern": null,
+    "group": 1,
+    "map": null,
+    "default": null
+   },
+   "role": {
+    "path": null,
+    "const": "occurrence",
+    "pattern": null,
+    "group": 1,
+    "map": null,
+    "default": null
+   },
+   "entities": [],
+   "step": null,
+   "end_step": null,
+   "t_start": {
+    "path": "start_time",
+    "const": null,
+    "pattern": null,
+    "group": 1,
+    "map": null,
+    "default": null
+   },
+   "t_end": {
+    "path": "end_time",
+    "const": null,
+    "pattern": null,
+    "group": 1,
+    "map": null,
+    "default": null
+   },
+   "scheduled": false,
+   "parameters": [
+    {
+     "each": "parameters/*",
+     "name": {
+      "path": "name",
+      "const": null,
+      "pattern": null,
+      "group": 1,
+      "map": null,
+      "default": null
+     },
+     "value": {
+      "path": "value",
+      "const": null,
+      "pattern": null,
+      "group": 1,
+      "map": null,
+      "default": null
+     },
+     "unit": {
+      "path": "unit",
+      "const": null,
+      "pattern": null,
+      "group": 1,
+      "map": null,
+      "default": null
+     },
+     "frame": {
+      "path": "frame",
+      "const": null,
+      "pattern": null,
+      "group": 1,
+      "map": null,
+      "default": null
+     },
+     "entity": {
+      "path": "entity_id",
+      "const": null,
+      "pattern": null,
+      "group": 1,
+      "map": null,
+      "default": null
+     }
+    }
+   ]
+  }
+ ],
+ "relations": [],
+ "outcomes": [],
+ "variants": {
+  "table": "pairs",
+  "alternative": "alternative_sample_id",
+  "of": "parent_sample_id",
+  "omitted": "omitted_event_id",
+  "omitted_prefix": "known:"
+ },
+ "ignored": {
+  "/input/answer_spec": "Evaluation query definitions and tolerances specify scoring; resulting values are read from reference/structured_label.",
+  "/input/entities/*/properties/*/value/*": "Vector components remain together as each property's value.",
+  "/input/states/*/measurements/*/value/*": "Vector components remain together as each measurement's value.",
+  "/reference/states/*/measurements/*/value/*": "Vector components remain together as each measurement's value.",
+  "/reference/structured_label/*/value/*": "Vector components remain together as each outcome's value.",
+  "/input/states/*/relations": "Instantaneous object-contact predicates are not temporal relations between event identifiers and cannot be represented faithfully by the relation schema.",
+  "/reference/states/*/relations": "Instantaneous object-contact predicates are not temporal relations between event identifiers and cannot be represented faithfully by the relation schema.",
+  "/metadata/simulation/runtime_environment": "Software hashes and commits are execution provenance, not episode behavior.",
+  "/metadata/simulation/solver_settings": "Serialized solver configuration is execution provenance, not an entity measurement.",
+  "/metadata/validation": "Bundle quality-control results are validation provenance rather than simulation trace facts.",
+  "/reference/evidence": "Evaluation evidence points back to trajectory and label material already read structurally.",
+  "/reference/explanation": "Descriptive answer rationale is evaluation text; its factual trajectory and outcome are read structurally.",
+  "/reference/explanation_kind": "Classification of the omitted evaluation rationale, not a trace fact.",
+  "/reference/label": "Rendered answer text duplicates reference/structured_label.",
+  "/reference/solution_trace": "Evaluation bookkeeping duplicates structured states and outcomes already read.",
+  "/metadata/simulation/assets": "Model asset paths, hashes, and licenses are provenance rather than episode behavior.",
+  "/metadata/simulation": "Remaining engine, version, seed, timestep, duration, model, and hash fields are simulation provenance/configuration; trajectory timestamps supply the actual time axis.",
+  "/input/controller/description": "Prose description duplicates the structured controller controls and parameters.",
+  "/input/controller/equations": "Human-readable controller equations duplicate the structured controls and parameters.",
+  "/input/controller/initial_internal_state": "Always an empty list.",
+  "/input/controller/mode": "Controller category is implicit in the structured control events and is not itself a changing trace fact.",
+  "/input/controller/update_interval_s": "Controller configuration metadata, not a measured state or event.",
+  "/input/observation_cutoff": "The cutoff is represented structurally by marking input/states as observed.",
+  "/input/question": "Evaluation prompt text, not a simulation trace fact.",
+  "/input/task_type": "Constant benchmark task label, not episode behavior.",
+  "/metadata/base_scenario_id": "Scenario grouping metadata; each sample is retained as its own episode because variants and prediction horizons differ.",
+  "/metadata/distribution": "Constant benchmark distribution label.",
+  "/metadata/record_origin": "Constant provenance label.",
+  "/metadata/shifts": "Always an empty list.",
+  "/metadata/split_group_id": "Split grouping metadata, not episode behavior.",
+  "/schema_version": "Bundle schema metadata.",
+  "/reference/structured_label": "the source's answer key for its own questions, not trace facts"
+ }
+}

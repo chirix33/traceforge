@@ -1,0 +1,56 @@
+{
+ "records": {
+  "table": "hosts",
+  "id": "host"
+ },
+ "episodes": {
+  "key": null,
+  "time_model": "timestamped",
+  "split": "split"
+ },
+ "entities": [
+  {
+   "each": "",
+   "id": "host",
+   "kind": {
+    "const": "server"
+   }
+  }
+ ],
+ "steps": [
+  {
+   "each": "/log/*",
+   "id": "time",
+   "timestamp": "time"
+  }
+ ],
+ "observations": [
+  {
+   "each": "/log/*",
+   "entity": "/host",
+   "quantity": "metric",
+   "value": "value",
+   "unit": {
+    "const": "%"
+   },
+   "step": "time"
+  }
+ ],
+ "events": [
+  {
+   "each": "/log/*",
+   "id": {
+    "path": "type",
+    "pattern": "(.+)"
+   },
+   "type": "type",
+   "step": "time",
+   "entities": [
+    "/host"
+   ]
+  }
+ ],
+ "ignored": {
+  "/log/*/kind": "reading or event"
+ }
+}

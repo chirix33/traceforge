@@ -1,0 +1,53 @@
+{
+ "records": {
+  "table": "runs",
+  "id": "run",
+  "join": []
+ },
+ "episodes": {
+  "key": null,
+  "time_model": "continuous",
+  "time_unit": "s",
+  "split": "split"
+ },
+ "entities": [
+  {
+   "each": "",
+   "id": {
+    "const": "x"
+   },
+   "kind": {
+    "const": "x"
+   }
+  }
+ ],
+ "steps": [
+  {
+   "each": "/series/*",
+   "id": "t",
+   "t": "t"
+  }
+ ],
+ "observations": [
+  {
+   "each": "/series/*",
+   "entity": {
+    "const": "x"
+   },
+   "quantity": {
+    "const": "y"
+   },
+   "value": "y",
+   "step": "t"
+  }
+ ],
+ "events": [
+  {
+   "table": "events",
+   "on": "run",
+   "each": "",
+   "type": "event",
+   "t_start": "at"
+  }
+ ]
+}

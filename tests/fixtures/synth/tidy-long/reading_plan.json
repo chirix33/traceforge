@@ -1,0 +1,36 @@
+{
+ "records": {
+  "table": "tidy",
+  "id": ""
+ },
+ "episodes": {
+  "key": "session",
+  "time_model": "continuous",
+  "time_unit": "s",
+  "split": "split"
+ },
+ "entities": [
+  {
+   "each": "",
+   "id": "entity",
+   "kind": "kind"
+  }
+ ],
+ "steps": [
+  {
+   "each": "",
+   "id": "time",
+   "t": "time"
+  }
+ ],
+ "observations": [
+  {
+   "each": "",
+   "entity": "entity",
+   "quantity": "quantity",
+   "value": "value",
+   "unit": "unit",
+   "step": "time"
+  }
+ ]
+}

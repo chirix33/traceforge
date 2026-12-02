@@ -1,0 +1,12 @@
+{
+ "manifest_version": "1",
+ "dataset_id": "nested-json",
+ "domain": "other",
+ "tables": [
+  {
+   "id": "trials",
+   "path": "trials.json"
+  }
+ ],
+ "adapter": "plan:reading_plan.json"
+}

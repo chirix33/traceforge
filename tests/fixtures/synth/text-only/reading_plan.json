@@ -1,0 +1,11 @@
+{
+ "records": {
+  "table": "index",
+  "id": "doc"
+ },
+ "episodes": {
+  "key": null,
+  "time_model": "ordinal",
+  "document": "doc"
+ }
+}

@@ -1,0 +1,39 @@
+{
+ "records": {
+  "table": "sessions",
+  "id": "session"
+ },
+ "episodes": {
+  "key": null,
+  "time_model": "ordinal",
+  "split": "split"
+ },
+ "steps": [
+  {
+   "each": "/actions/*",
+   "id": "pos",
+   "index": "pos"
+  }
+ ],
+ "events": [
+  {
+   "each": "/actions/*",
+   "id": "pos",
+   "id_prefix": "e",
+   "type": "action",
+   "step": "pos"
+  }
+ ],
+ "relations": [
+  {
+   "each": "/order/*",
+   "source": "a",
+   "target": "b",
+   "label": "rel",
+   "id_prefix": "e",
+   "meaning": {
+    "then": "before"
+   }
+  }
+ ]
+}

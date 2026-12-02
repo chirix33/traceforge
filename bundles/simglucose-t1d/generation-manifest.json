@@ -1,0 +1,197 @@
+{
+  "generator": "simglucose-bundle/1.1",
+  "command": "python -I generate.py ../../bundles/simglucose-t1d",
+  "generated_at": "2026-11-22T18:26:24",
+  "python": "3.11.18",
+  "packages": {
+    "simglucose": "0.2.11",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "pandas": "3.1.1",
+    "setuptools": "80.10.2",
+    "gym": "0.9.4"
+  },
+  "parameters": {
+    "start": "2026-01-01T00:00:00",
+    "days": 2,
+    "sensor": "Dexcom",
+    "sample_time_min": 3,
+    "pump": "Insulet",
+    "controller": "declared plan, carb-only bolus: meal grams / CR (simglucose Quest.csv) starting one sensor interval after the meal; basal u2ss * BW / 6000 U/min (as simglucose's BBController, without its correction term)",
+    "initial_state": "fixed (random_init_bg=False)",
+    "observed_until_min": 2100,
+    "meals": [
+      {
+        "name": "breakfast",
+        "earliest_min": 420,
+        "latest_min": 480,
+        "grams_per_70kg": 45.0
+      },
+      {
+        "name": "lunch",
+        "earliest_min": 720,
+        "latest_min": 780,
+        "grams_per_70kg": 70.0
+      },
+      {
+        "name": "dinner",
+        "earliest_min": 1080,
+        "latest_min": 1170,
+        "grams_per_70kg": 80.0
+      }
+    ],
+    "meal_size": "grams_per_70kg * body_weight_kg / 70 * uniform(0.85, 1.15), rounded to 1 g; time uniform on the 3-min grid",
+    "omitted": {
+      "day": 2,
+      "meal": "lunch"
+    },
+    "low_flag_mg_dl": 40.0,
+    "outcome_rule": "per day, per-minute interstitial glucose: time in range 70-180 mg/dL (inclusive), minutes below 70 / 54, above 180 / 250, hypoglycaemia episode = 15 consecutive minutes below 70, mean / min / max"
+  },
+  "seeds": {
+    "sensor_seed": "1000 + patient index (0-29)",
+    "meal_seed": "2000 + patient index",
+    "per_patient": {
+      "adolescent#001": {
+        "sensor_seed": 1000,
+        "meal_seed": 2000
+      },
+      "adolescent#002": {
+        "sensor_seed": 1001,
+        "meal_seed": 2001
+      },
+      "adolescent#003": {
+        "sensor_seed": 1002,
+        "meal_seed": 2002
+      },
+      "adolescent#004": {
+        "sensor_seed": 1003,
+        "meal_seed": 2003
+      },
+      "adolescent#005": {
+        "sensor_seed": 1004,
+        "meal_seed": 2004
+      },
+      "adolescent#006": {
+        "sensor_seed": 1005,
+        "meal_seed": 2005
+      },
+      "adolescent#007": {
+        "sensor_seed": 1006,
+        "meal_seed": 2006
+      },
+      "adolescent#008": {
+        "sensor_seed": 1007,
+        "meal_seed": 2007
+      },
+      "adolescent#009": {
+        "sensor_seed": 1008,
+        "meal_seed": 2008
+      },
+      "adolescent#010": {
+        "sensor_seed": 1009,
+        "meal_seed": 2009
+      },
+      "adult#001": {
+        "sensor_seed": 1010,
+        "meal_seed": 2010
+      },
+      "adult#002": {
+        "sensor_seed": 1011,
+        "meal_seed": 2011
+      },
+      "adult#003": {
+        "sensor_seed": 1012,
+        "meal_seed": 2012
+      },
+      "adult#004": {
+        "sensor_seed": 1013,
+        "meal_seed": 2013
+      },
+      "adult#005": {
+        "sensor_seed": 1014,
+        "meal_seed": 2014
+      },
+      "adult#006": {
+        "sensor_seed": 1015,
+        "meal_seed": 2015
+      },
+      "adult#007": {
+        "sensor_seed": 1016,
+        "meal_seed": 2016
+      },
+      "adult#008": {
+        "sensor_seed": 1017,
+        "meal_seed": 2017
+      },
+      "adult#009": {
+        "sensor_seed": 1018,
+        "meal_seed": 2018
+      },
+      "adult#010": {
+        "sensor_seed": 1019,
+        "meal_seed": 2019
+      },
+      "child#001": {
+        "sensor_seed": 1020,
+        "meal_seed": 2020
+      },
+      "child#002": {
+        "sensor_seed": 1021,
+        "meal_seed": 2021
+      },
+      "child#003": {
+        "sensor_seed": 1022,
+        "meal_seed": 2022
+      },
+      "child#004": {
+        "sensor_seed": 1023,
+        "meal_seed": 2023
+      },
+      "child#005": {
+        "sensor_seed": 1024,
+        "meal_seed": 2024
+      },
+      "child#006": {
+        "sensor_seed": 1025,
+        "meal_seed": 2025
+      },
+      "child#007": {
+        "sensor_seed": 1026,
+        "meal_seed": 2026
+      },
+      "child#008": {
+        "sensor_seed": 1027,
+        "meal_seed": 2027
+      },
+      "child#009": {
+        "sensor_seed": 1028,
+        "meal_seed": 2028
+      },
+      "child#010": {
+        "sensor_seed": 1029,
+        "meal_seed": 2029
+      }
+    }
+  },
+  "counts": {
+    "patients": 30,
+    "runs_read_by_traceforge": 90,
+    "runs_exported": 90,
+    "variants_declared": 60
+  },
+  "runtime_s": 521.8,
+  "files": {
+    "export/cgm.csv": "cc3bcf11c4b711dedeeadd6383ff35e8ac02140fbf455afcbb05380903a01ffd",
+    "export/events.csv": "2e1948e120323a0de45670b3b0b6ba57a0fa575e39226184c6d3f5b5c238071d",
+    "export/glucose_truth.csv": "1004e76de91c8bdc6b40eba941a49ecb92004016ed3646970464a2d800639797",
+    "export/outcomes.csv": "d089aab033b4e855281c114712632932a20495f28527686b57a0ee909cc5d5b4",
+    "export/patients.csv": "112176278dafc3aee03c06e4adad8607990c0bf8e7425833b1f976cde151fc40",
+    "export/runs.csv": "ba3f307c81a4e891ada59c17ba7fae2703a2fced44c1377d4e652e4d74cefc25",
+    "export/variants.csv": "26e9b57b9383c223ae4f79fb546b47acbb85d1b980e512e711b4e080083983d2",
+    "manifest.json": "b1cfb4d2c20291944dd29d3374731c537ac1b659cf00bace6a7ba87f5b55c5b3",
+    "patients.jsonl": "d83a9d2a854a61c03d2e89b6923a3edb2c0b654a0d282d9ee037b9b7eb647895",
+    "runs.jsonl": "de8f41fbab415b78801d2ff078ffcbf182335ad5eea18983d0d4d0fadeb4c13b",
+    "variants.jsonl": "6bad75e6e86e5aaf8db5b7d262bbacbd849b6cccfe6b823dc7e2beba5ac30593"
+  }
+}

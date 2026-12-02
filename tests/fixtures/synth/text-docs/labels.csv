@@ -1,0 +1,9 @@
+doc,first,second,rel,split
+inc-1,leak,alarm,BEFORE,train
+inc-1,alarm,valve_closed,BEFORE,train
+inc-1,valve_closed,pump_stop,BEFORE,train
+inc-2,pump_stop,alarm,BEFORE,train
+inc-2,alarm,inspection,DURING,train
+inc-2,alarm,leak,BEFORE,train
+inc-3,generator_fail,power_cut,BEFORE,test
+inc-3,power_cut,alarm,BEFORE,test

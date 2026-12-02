@@ -1,0 +1,19 @@
+{
+ "manifest_version": "1",
+ "dataset_id": "tidy-csv",
+ "domain": "other",
+ "tables": [
+  {
+   "id": "tidy",
+   "path": "tidy.csv"
+  }
+ ],
+ "adapter": "plan:reading_plan.json",
+ "answer_tolerances": [
+  {
+   "quantity": "flow",
+   "metric": "absolute",
+   "absolute": 0.05
+  }
+ ]
+}
