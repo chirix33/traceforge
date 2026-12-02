@@ -105,9 +105,26 @@ The run opens at the first review point with the proposed plan, and continues as
 ## The web app
 
 `webapp/` is the app behind the live demo: a FastAPI backend and a React frontend that drive the
-same frozen 1.0.0 code (`webapp/vendor/` holds it as a wheel). See `webapp/README.md` to run it
-locally or with the `Dockerfile`. Without keys, the four prepared datasets in `webapp/samples/`
-replay their recorded readings, and the review points still run for real.
+same frozen 1.0.0 code (`webapp/vendor/` holds it as a wheel). Without keys, the four prepared
+datasets in `webapp/samples/` replay their recorded readings, and the review points still run for real.
+
+To run it locally you need Node.js 24 and Python 3.14 (the versions in the `Dockerfile`). The npm
+commands run in `webapp/frontend/`, where its `package.json` is; there is none at the repository root.
+
+```
+cd webapp/frontend
+npm ci
+npm run build
+cd ../backend
+python -m venv .venv
+.venv/Scripts/python -m pip install -r requirements.txt ../vendor/traceforge-1.0.0-py3-none-any.whl
+.venv/Scripts/python -m uvicorn tfapp.main:app --port 8100
+```
+
+Then open <http://localhost:8100>. On macOS or Linux, use `.venv/bin/python`. On Windows, if
+PowerShell refuses to run `npm` ("running scripts is disabled"), use `npm.cmd` instead. For live
+models, copy `webapp/.env.example` to `webapp/.env` and add keys. `webapp/README.md` covers the
+app's tests and deploying it with the `Dockerfile`.
 
 ## What is in this repository
 
