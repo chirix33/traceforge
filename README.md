@@ -4,7 +4,7 @@ TraceForge turns process records (simulation logs, event logs, threat reports) i
 question-answer datasets whose answers can be checked against the records. A person approves
 each step at three review points, and every answer points back to the part of the data it came from.
 
-- **Live demo:** <https://traceforge.live> (mirror: <https://traceforge-development.up.railway.app>).
+- **Live demo:** <https://traceforge.live>.
   Four prepared datasets replay without any model or key.
 - **Paper:** submitted to the NAACL 2027 System Demonstrations track.
 - **Version:** all results in the paper were made with TraceForge 1.0.0, code fingerprint
