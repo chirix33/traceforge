@@ -353,6 +353,7 @@ function Measured() {
             </div>
           ))}
           <p className="fine">The corrections are made by a script standing in for the person who checks the reading. It keeps an edit only if it moves the reading closer to the reference, which a person would not have, so the second figure is an upper bound.</p>
+          <p className="fine"><Link to="/evaluation">All results, and every prompt exactly as it was sent<ArrowRight aria-hidden="true" className="inline-ico" /></Link></p>
         </div>
       </div>
     </section>
