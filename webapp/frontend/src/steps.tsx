@@ -413,17 +413,20 @@ const sentence = (s: string) => s.charAt(0).toUpperCase() + s.slice(1) + (/[.!?]
 
 /* ------------------------------------------------------------------ 5. Gate 2 */
 
-export function Gate2Step({ project, job, past, by, setBy, run, busy, accept, go }: Ctx) {
+export function Gate2Step({ project, job, past, by, setBy, run, busy, accept, go, refresh }: Ctx) {
   const ready = project?.state && project.state !== 'mapping_approved' && project.state !== 'ingested'
   const { data: report, error, retry } = useLoad<Report>(ready ? `/projects/${project!.id}/report` : null, project?.attempt)
   const [picked, setPicked] = useState<Record<string, boolean>>({})
   const [acks, setAcks] = useState<Record<string, boolean>>({})
   const [evidence, setEvidence] = useState<string | null>(null)
   const [mapAt, setMapAt] = useState<string | null>(null)
+  // the check finished but this page still holds the project from before it: read it again
+  const stale = !ready && job?.kind === 'report' && job.status === 'done'
+  useEffect(() => { if (stale) refresh().catch(() => undefined) }, [stale, refresh])
   if (!project) return null
   if (!ready) {
     const phase = job?.events.filter((e) => e.kind === 'phase').at(-1)?.name
-    if (job?.status === 'running') return <Thinking about={phase ?? 'check'} elapsed={job.elapsed} />
+    if (job?.status === 'running' || stale) return <Thinking about={phase ?? 'check'} elapsed={job?.elapsed} />
     return (
       <>
         <Banner tone="problem" title="The evidence check did not finish" lines={[job?.error ?? 'The server restarted during this step.']} />
@@ -635,7 +638,6 @@ export function Gate3Step(ctx: Ctx) {
   const [how, setHow] = useState<'self' | 'designated'>('self')
   const [reviewer, setReviewer] = useState('')
   const [per, setPer] = useState(2)
-  const [email, setEmail] = useState(false)
   const [code, setCode] = useState('')
   const [made, setMade] = useState<{ link: string; emailed: boolean; expires?: string; email_problem?: string } | null>(null)
   const [attest, setAttest] = useState(false)
@@ -643,6 +645,8 @@ export function Gate3Step(ctx: Ctx) {
   const [html, setHtml] = useState<string | null>(null)
   const [anchor, setAnchor] = useState<string | undefined>()
   const [pull, setPull] = useState(false)
+  // emailing is for the site's hosts: an admin visitor, or anyone who types the admin password
+  const sending = how === 'designated' && health.email && (Boolean(health.admin.until) || code.trim() !== '')
   if (!project) return null
 
   if (!openId && decided) {
@@ -715,9 +719,10 @@ export function Gate3Step(ctx: Ctx) {
       </div>
       {how === 'designated' && (
         <div className="up-form">
-          <label className="field"><span>Reviewer’s email</span><input className="input" type="email" autoComplete="off" value={reviewer} maxLength={200} onChange={(e) => setReviewer(e.target.value)} /><small>Recorded with the review. The address alone sends nothing: {health.email ? 'tick the box below to email the link, or' : 'this server does not send email, so'} you copy the link and send it yourself.</small></label>
-          {health.email && <Tick checked={email} onChange={setEmail}><Mail className="inline-ico" aria-hidden="true" />Email the link for me{health.admin.until ? '' : ' (needs the admin password)'}</Tick>}
-          {email && !health.admin.until && <label className="field"><span>Admin password</span><input className="input" type="password" autoComplete="off" value={code} onChange={(e) => setCode(e.target.value)} /></label>}
+          <label className="field"><span>Reviewer’s email</span><input className="input" type="email" autoComplete="off" value={reviewer} maxLength={200} onChange={(e) => setReviewer(e.target.value)} /><small>{sending
+            ? 'We email them the private link. It is also shown here, so you can copy it.'
+            : health.email ? 'Without the admin password, nothing is emailed: you copy the link and send it yourself.' : 'This server does not send email, so you copy the link and send it yourself.'}</small></label>
+          {health.email && !health.admin.until && <label className="field"><span>Admin password (optional)</span><input className="input" type="password" autoComplete="off" value={code} onChange={(e) => setCode(e.target.value)} /><small>Only the site’s hosts can have the link emailed.</small></label>}
         </div>
       )}
       <label className="field narrow"><span>Questions per family</span>
@@ -725,10 +730,10 @@ export function Gate3Step(ctx: Ctx) {
       {!by.trim() && <NameField by={by} setBy={setBy} />}
       <Actions>
         <Button kind="quiet" onClick={() => go(5)}>Back</Button>
-        <Button busy={busy} disabled={!by.trim() || (how === 'designated' && !/^\S+@\S+\.\S+$/.test(reviewer)) || (email && !code)} icon={how === 'self' ? <Page aria-hidden="true" /> : <ArrowRight aria-hidden="true" />} onClick={async () => {
-          const p = await run(() => api<Project & { review_made: { link: string | null; emailed: boolean; email_problem?: string } }>(`/projects/${project.id}/review`, { by, route: how, reviewer: how === 'designated' ? reviewer.trim() : null, per_family: per, send_email: how === 'designated' && email, host_code: code }))
+        <Button busy={busy} disabled={!by.trim() || (how === 'designated' && !/^\S+@\S+\.\S+$/.test(reviewer))} icon={how === 'self' ? <Page aria-hidden="true" /> : sending ? <Mail aria-hidden="true" /> : <ArrowRight aria-hidden="true" />} onClick={async () => {
+          const p = await run(() => api<Project & { review_made: { link: string | null; emailed: boolean; email_problem?: string } }>(`/projects/${project.id}/review`, { by, route: how, reviewer: how === 'designated' ? reviewer.trim() : null, per_family: per, send_email: sending, host_code: sending ? code : '' }))
           if (p) { if (p.review_made.link) setMade({ ...p.review_made, link: p.review_made.link }); accept(p) }
-        }}>{how === 'self' ? 'Open the packet' : 'Create the review'}</Button>
+        }}>{how === 'self' ? 'Open the packet' : sending ? 'Send to the expert' : 'Create the link'}</Button>
       </Actions>
     </>
   )

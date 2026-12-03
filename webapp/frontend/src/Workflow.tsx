@@ -143,8 +143,15 @@ export function Workflow() {
   const run = useCallback(async <T,>(work: () => Promise<T>): Promise<T | undefined> => {
     setBusy(true); setProblems([])
     try {
+      const before = jobStart.current
       const r = await work()
-      if (id) await pullJob(id).catch(() => undefined)
+      const v = id ? await pullJob(id).catch(() => undefined) : undefined
+      // a job this action started may already have finished (a quick evidence check does):
+      // then the project the action returned is out of date, so read it again
+      if (id && v && v.started !== before && v.status !== 'running' && r && typeof r === 'object' && 'state' in r) {
+        const fresh = await api<Project>(`/projects/${id}`).catch(() => undefined)
+        if (fresh) return { ...r, ...fresh } as T
+      }
       return r
     } catch (e) {
       setProblems(problemsOf(e))
@@ -189,7 +196,7 @@ export function Workflow() {
         <ol>
           {STEPS.map((s, i) => (
             <li key={s.key} className={i < current ? 'is-done' : i === current ? 'is-now' : ''}>
-              <button type="button" disabled={i > current} aria-current={i === at ? 'step' : undefined} onClick={() => go(i)}>
+              <button type="button" disabled={i > current} aria-current={i === at ? 'step' : undefined} aria-label={s.short} onClick={() => go(i)}>
                 <i aria-hidden="true">{i < current ? <Check /> : null}</i><span>{s.short}</span>
               </button>
             </li>
