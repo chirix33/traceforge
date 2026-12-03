@@ -43,7 +43,7 @@ const Failed = ({ lines, retry }: { lines: string[]; retry: () => void }) => <Ba
 
 /* ------------------------------------------------------------------ 1. dataset */
 
-export function DatasetStep({ project, health, past, run, busy, accept, go }: Ctx) {
+export function DatasetStep({ project, health, past, run, busy, accept, go, ahead }: Ctx) {
   const nav = useNavigate()
   const { data: samples, error, retry } = useLoad<Sample[]>(project ? null : '/samples', 0)
   const { data: mine } = useLoad<{ id: string; name: string; state: string | null }[]>(project ? null : '/projects', 0)
@@ -75,7 +75,7 @@ export function DatasetStep({ project, health, past, run, busy, accept, go }: Ct
         </dl>
         <p><button type="button" className="text-btn with-icon" onClick={() => setPeek(true)}><Eye aria-hidden="true" />Preview the data</button></p>
         <PreviewDialog path={peek ? `/projects/${project.id}/preview` : null} title={project.name} onClose={() => setPeek(false)} />
-        {past && <Actions><Button kind="quiet" onClick={() => nav('/start')}>Use another dataset</Button><Button onClick={() => go(99)} icon={<ArrowRight aria-hidden="true" />}>Back to where I was</Button></Actions>}
+        {past && <Actions><Button kind="quiet" onClick={() => nav('/start')}>Use another dataset</Button><Button onClick={() => go(99)} icon={<ArrowRight aria-hidden="true" />}>{ahead}</Button></Actions>}
       </>
     )
 
@@ -154,7 +154,7 @@ export function DatasetStep({ project, health, past, run, busy, accept, go }: Ct
 
 /* ------------------------------------------------------------------ 2. model and consent */
 
-export function ModelStep({ project, health, past, by, setBy, run, busy, accept, go }: Ctx) {
+export function ModelStep({ project, health, past, by, setBy, run, busy, accept, go, ahead }: Ctx) {
   const canReplay = Boolean(project?.sample)
   const live = health.providers.filter((p) => p.available)
   const [choice, setChoice] = useState<string>(canReplay ? 'replay' : live[0]?.id ?? '')
@@ -169,7 +169,7 @@ export function ModelStep({ project, health, past, by, setBy, run, busy, accept,
     return (
       <>
         <ReadingFacts project={project} />
-        <Actions><Button onClick={() => go(99)} icon={<ArrowRight aria-hidden="true" />}>Back to where I was</Button></Actions>
+        <Actions><Button onClick={() => go(99)} icon={<ArrowRight aria-hidden="true" />}>{ahead}</Button></Actions>
       </>
     )
   const p = health.providers.find((x) => x.id === choice)
@@ -311,7 +311,7 @@ export function ReadingStep({ project, job, past, run, busy, accept, go }: Ctx) 
 
 /* ------------------------------------------------------------------ 4. Gate 1 */
 
-export function Gate1Step({ project, past, by, setBy, run, busy, accept, go }: Ctx) {
+export function Gate1Step({ project, past, by, setBy, run, busy, accept, go, ahead }: Ctx) {
   const { data: card, error, retry } = useLoad<Card>(project?.state ? `/projects/${project.id}/card` : null, project?.review_digest)
   const [editing, setEditing] = useState(false)
   const [editAt, setEditAt] = useState<RuleAt | null>(null)
@@ -374,7 +374,7 @@ export function Gate1Step({ project, past, by, setBy, run, busy, accept, go }: C
         <li key={n.field}><code>{n.field}</code>{n.reason && `: ${n.reason}`}{n.data && <span className={`in-data ${n.data.contradicted ? 'is-off' : ''}`}>{inData(n.data)}</span>}</li>
       ))}</ul></More>}
       {card.findings.length > 0 && <More label={`Checks (${card.findings.length})`}><ul className="rows">{card.findings.map((f) => <li key={f.code + f.severity}><div><strong>{f.counted ? f.text : `${f.code.replaceAll('-', ' ')}${f.count > 1 ? ` ×${f.count.toLocaleString()}` : ''}`}</strong>{!f.counted && <span>{f.text}</span>}</div><small>{f.severity === 'info' ? 'note' : f.severity}</small></li>)}</ul></More>}
-      {past ? <Actions><Button onClick={() => go(99)} icon={<ArrowRight aria-hidden="true" />}>Back to where I was</Button></Actions> : (
+      {past ? <Actions><Button onClick={() => go(99)} icon={<ArrowRight aria-hidden="true" />}>{ahead}</Button></Actions> : (
         <>
           {card.has_text && <Tick checked={link} onChange={setLink}>Tie facts to the sentences that name them, by exact words. No model is used.</Tick>}
           {needs > 0 && <Tick checked={sure} onChange={setSure}><strong>I checked the points above.</strong></Tick>}
@@ -413,7 +413,7 @@ const sentence = (s: string) => s.charAt(0).toUpperCase() + s.slice(1) + (/[.!?]
 
 /* ------------------------------------------------------------------ 5. Gate 2 */
 
-export function Gate2Step({ project, job, past, by, setBy, run, busy, accept, go, refresh }: Ctx) {
+export function Gate2Step({ project, job, past, by, setBy, run, busy, accept, go, ahead, refresh }: Ctx) {
   const ready = project?.state && project.state !== 'mapping_approved' && project.state !== 'ingested'
   const { data: report, error, retry } = useLoad<Report>(ready ? `/projects/${project!.id}/report` : null, project?.attempt)
   const [picked, setPicked] = useState<Record<string, boolean>>({})
@@ -472,7 +472,7 @@ export function Gate2Step({ project, job, past, by, setBy, run, busy, accept, go
       {report.alternatives > 0 && <p className="quiet">{report.alternatives} matched re-runs are kept private as evidence.</p>}
       <EvidenceWindow projectId={project.id} family={evidence} open={evidence !== null && mapAt === null} onClose={() => { if (mapAt === null) setEvidence(null) }} onOpenInMap={setMapAt} />
       <ReadingMap projectId={project.id} name={project.name} open={mapAt !== null} openEpisode={mapAt} onClose={() => setMapAt(null)} />
-      {past ? <Actions><Button onClick={() => go(99)} icon={<ArrowRight aria-hidden="true" />}>Back to where I was</Button></Actions> : (
+      {past ? <Actions><Button onClick={() => go(99)} icon={<ArrowRight aria-hidden="true" />}>{ahead}</Button></Actions> : (
         <>
           {!by.trim() && <NameField by={by} setBy={setBy} />}
           <Actions>
@@ -494,7 +494,7 @@ const lower = (s: string) => s.charAt(0).toLowerCase() + s.slice(1).replace(/\.$
 
 const PHASES: [string, string][] = [['freeze', 'Seal the answers'], ['describe', 'Describe what is public'], ['language', 'State the events'], ['items', 'Build the questions']]
 
-export function BuildStep({ project, health, job, past, by, setBy, run, busy, accept, go }: Ctx) {
+export function BuildStep({ project, health, job, past, by, setBy, run, busy, accept, go, ahead }: Ctx) {
   const [writer, setWriter] = useState('template')
   const [consent, setConsent] = useState(false)
   const { data: items } = useLoad<Items>(past && project?.items_id ? `/projects/${project.id}/items` : null, project?.items_id)
@@ -505,7 +505,7 @@ export function BuildStep({ project, health, job, past, by, setBy, run, busy, ac
   if (!project) return null
   if (past) {
     if (!items) return <Thinking about="items" />
-    return <><Built items={items} /><Actions><Button onClick={() => go(99)} icon={<ArrowRight aria-hidden="true" />}>Back to where I was</Button></Actions></>
+    return <><Built items={items} /><Actions><Button onClick={() => go(99)} icon={<ArrowRight aria-hidden="true" />}>{ahead}</Button></Actions></>
   }
   const isBuild = job?.kind === 'build'
   const events = isBuild ? job.events.filter((e) => e.kind === 'phase') : []
@@ -628,7 +628,7 @@ function Built({ items }: { items: Items }) {
 /* ------------------------------------------------------------------ 7. Gate 3 */
 
 export function Gate3Step(ctx: Ctx) {
-  const { project, health, past, by, setBy, run, busy, accept, go, refresh } = ctx
+  const { project, health, past, by, setBy, run, busy, accept, go, ahead, refresh } = ctx
   const openId = project?.open_review ?? null
   const route = openId ? project?.reviews?.[openId]?.route : null
   const decided = Object.values(project?.reviews ?? {}).filter((r) => r.status === 'decided').length
@@ -654,7 +654,7 @@ export function Gate3Step(ctx: Ctx) {
     return (
       <>
         <DecisionCard d={decision} />
-        {past ? <Actions><Button onClick={() => go(99)} icon={<ArrowRight aria-hidden="true" />}>Back to where I was</Button></Actions>
+        {past ? <Actions><Button onClick={() => go(99)} icon={<ArrowRight aria-hidden="true" />}>{ahead}</Button></Actions>
           : project.state === 'needs_revision' ? <Actions><Button busy={busy} disabled={!by.trim()} onClick={async () => { const p = await run(() => api<Project>(`/projects/${project.id}/reopen`, { by })); if (p) accept(p) }}>Reopen the reading</Button></Actions>
           : <><h2 className="or">Build new questions with another writer</h2><BuildStep {...ctx} past={false} /></>}
       </>

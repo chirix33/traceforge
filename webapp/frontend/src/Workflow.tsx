@@ -20,12 +20,14 @@ export type Ctx = {
   run: <T>(work: () => Promise<T>) => Promise<T | undefined>
   busy: boolean
   go: (i: number) => void
+  /** label of the button that returns from a past step to the current one */
+  ahead: string
 }
 
 type Icon = ComponentType<SVGProps<SVGSVGElement>>
 const STEPS: { key: string; title: string; short: string; line: string; icon: Icon; body: ComponentType<Ctx> }[] = [
   { key: 'data', title: 'Choose a dataset', short: 'Dataset', line: 'Bring your own files, or replay one of ours.', icon: CloudUpload, body: DatasetStep },
-  { key: 'model', title: 'Choose who reads it', short: 'Model', line: 'Nothing is sent before you agree to what and where.', icon: Cpu, body: ModelStep },
+  { key: 'model', title: 'Choose which model to read with', short: 'Model', line: 'Nothing is sent before you agree to what and where.', icon: Cpu, body: ModelStep },
   { key: 'reading', title: 'Watch it read', short: 'Reading', line: 'The agent explains each step as it looks through the files.', icon: Eye, body: ReadingStep },
   { key: 'gate1', title: 'Confirm the reading', short: 'Gate 1', line: 'Check how the data was read. Only you can approve it.', icon: ListSelect, body: Gate1Step },
   { key: 'gate2', title: 'Choose the questions', short: 'Gate 2', line: 'See what the evidence supports, and accept its limits by name.', icon: BadgeCheck, body: Gate2Step },
@@ -179,7 +181,8 @@ export function Workflow() {
       </div>
     )
 
-  const ctx: Ctx = { project, health: h, job, by, setBy, past: at < current, refresh, accept: (p) => { setProject(p); setViewing(null) }, run, busy, go }
+  const ahead = current === 1 ? 'Next: choose a model' : `Next: ${STEPS[current].title.toLowerCase()}`
+  const ctx: Ctx = { project, health: h, job, by, setBy, past: at < current, refresh, accept: (p) => { setProject(p); setViewing(null) }, run, busy, go, ahead }
   return (
     <div className="flow">
       <TopBar>
