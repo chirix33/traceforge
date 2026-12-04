@@ -20,6 +20,7 @@ from pydantic import BaseModel, Field, ValidationError
 from traceforge.describe import DescribeOptions, make_client
 from traceforge.ingest import ReadingPlan, load_bundle
 from traceforge.ingest.agent import ReadingOptions, ReadingProposal, make_reading_client, propose
+from traceforge.items import ItemOptions
 from traceforge.link import WORD_MATCH, LinkOptions
 from traceforge.review import ReviewOptions, Route
 from traceforge.review.models import ATTESTATION, Judgment
@@ -208,6 +209,12 @@ def samples(_: Who = Depends(who)):
     return SAMPLES
 
 
+def is_current(run, item_set: str, digest: str) -> bool:
+    """Whether a review or package is of the run's newest item set, as that set stands now."""
+    newest = next(reversed(run.item_sets), None)
+    return item_set == newest and run.item_sets.get(newest) == digest
+
+
 def view(project: P.Project) -> dict[str, Any]:
     d, run = project.data, project.run
     job = jobs.get(project.id)
@@ -223,8 +230,11 @@ def view(project: P.Project) -> dict[str, Any]:
         out["history"] = [{"at": e.at.isoformat(), "kind": e.kind, "by": e.actor, "code": e.code} for e in run.history]
         out["items_id"] = next(reversed(run.item_sets), None) if run.item_sets else None
         out["open_review"] = next((k for k, r in run.reviews.items() if r.status == "open"), None)
-        out["reviews"] = {k: {"route": r.route.value, "status": r.status, "outcome": r.outcome, "families": r.families} for k, r in run.reviews.items()}
-        out["packages"] = {k: {"status": r.status, "items": r.items} for k, r in run.packages.items()}
+        # "current": about the newest item set as it stands, so an earlier set's review or package is not taken for this one's
+        out["reviews"] = {k: {"route": r.route.value, "status": r.status, "outcome": r.outcome, "families": r.families,
+                              "item_set": r.item_set, "current": is_current(run, r.item_set, r.item_set_digest)} for k, r in run.reviews.items()}
+        out["packages"] = {k: {"status": r.status, "items": r.items, "item_set": r.item_set,
+                               "current": is_current(run, r.item_set, r.item_set_digest)} for k, r in run.packages.items()}
     return out
 
 
@@ -653,8 +663,24 @@ class BuildBody(BaseModel):
     confirmed: bool = False  # an admin build with a paid model needs the estimate confirmed
 
 
-def writer_problem(project: P.Project, writer: str, model: str, me: Who) -> str | None:
+def reviewed_writers(project: P.Project) -> set[tuple[str, str]]:
+    """The writers (provider, model) whose questions already have a Gate 3 decision. A build with
+    one of them again reuses its descriptions, so it gives the same questions, which cannot be
+    reviewed twice."""
+    run = project.run
+    decided = {r.item_set for r in run.reviews.values() if r.status == "decided" and run.item_sets.get(r.item_set) == r.item_set_digest}
+    if not decided:
+        return set()
+    return {(d.options.provider, d.options.model) for sid, d in project.pipeline.descriptions(run.id).items() if ItemOptions().set_id(sid) in decided}
+
+
+REVIEWED = "Its questions were already reviewed. It would build the same ones again."
+
+
+def writer_problem(project: P.Project, writer: str, model: str, me: Who, reviewed: set[tuple[str, str]] | None = None) -> str | None:
     """Why this model cannot write the descriptions, checked before anything is sent or counted."""
+    if (writer, model) in (reviewed_writers(project) if reviewed is None else reviewed):
+        return REVIEWED
     cap = me.run_cap if writer == "openai" else None
     if cap is not None:
         for d in project.pipeline.descriptions(project.run.id).values():
@@ -666,10 +692,11 @@ def writer_problem(project: P.Project, writer: str, model: str, me: Who) -> str 
 @app.get("/api/projects/{project_id}/writers")
 def writers(project: P.Project = Depends(project_of), me: Who = Depends(who)):
     """For each live model: what a build would cost, or why it cannot be used here."""
-    out = {}
+    reviewed = reviewed_writers(project)
+    out: dict[str, Any] = {"template": {"problem": REVIEWED if ("template", "template") in reviewed else None, "usd": None, "cap": None}}
     for name, spec in config.PROVIDERS.items():
         if config.available(name):
-            problem = writer_problem(project, name, spec["model"], me)
+            problem = writer_problem(project, name, spec["model"], me, reviewed)
             out[name] = {"problem": problem, "usd": None if problem else measure(project, spec["model"]).usd,
                          "cap": me.run_cap if name == "openai" else None}
     return out
@@ -693,6 +720,8 @@ def build(body: BuildBody, project: P.Project = Depends(project_of), me: Who = D
                                   base_url=config.LOCAL_URL if body.writer == "local" else None,
                                   cost_cap_usd=me.run_cap if body.writer == "openai" else None)
     else:
+        if ("template", "template") in reviewed_writers(project):
+            raise UserFacing(f"TraceForge's own wording: {REVIEWED} Choose another writer.")
         options = DescribeOptions(provider="template", model="template")
     project.update(pending="build")
 
@@ -898,7 +927,7 @@ def decision_view(d) -> dict[str, Any]:
 @app.get("/api/projects/{project_id}/decision")
 def decision(project: P.Project = Depends(project_of)):
     run = project.run
-    rid = next((k for k in reversed(run.reviews) if run.reviews[k].status == "decided"), None)
+    rid = next((k for k in reversed(run.reviews) if run.reviews[k].status == "decided" and is_current(run, run.reviews[k].item_set, run.reviews[k].item_set_digest)), None)
     return decision_view(project.pipeline.gate3_decision(run.id, rid)) if rid else None
 
 
@@ -954,9 +983,10 @@ def package(body: PackageBody, project: P.Project = Depends(project_of)):
 
 def package_folder(project: P.Project) -> tuple[str, Path]:
     run = project.run
-    pid = next(reversed(run.packages), None) if run else None
+    # only a package of the newest questions: one made from an earlier set is not this set's package
+    pid = next((k for k in reversed(run.packages) if is_current(run, run.packages[k].item_set, run.packages[k].item_set_digest)), None) if run else None
     if pid is None:
-        raise UserFacing("There is no package yet.")
+        raise UserFacing("There is no package of these questions yet.")
     return pid, project.folder / "runs" / run.id / "packages" / pid
 
 

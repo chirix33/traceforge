@@ -233,10 +233,10 @@ export function ModelStep({ project, health, past, by, setBy, run, busy, accept,
   )
 }
 
-function Choice({ on, pick, title, note, tag, disabled }: { on: boolean; pick: () => void; title: string; note: string; tag?: string; disabled?: boolean }) {
+function Choice({ on, pick, title, note, tag, disabled, group = 'reader' }: { on: boolean; pick: () => void; title: string; note: string; tag?: string; disabled?: boolean; group?: string }) {
   return (
     <label className={`choice ${on ? 'is-on' : ''} ${disabled ? 'is-off' : ''}`}>
-      <input type="radio" name="reader" checked={on} disabled={disabled} onChange={pick} />
+      <input type="radio" name={group} checked={on} disabled={disabled} onChange={pick} />
       <i aria-hidden="true" />
       <span><strong>{title}</strong><em>{note}</em></span>
       {tag && <span className="tag">{tag}</span>}
@@ -494,14 +494,34 @@ const lower = (s: string) => s.charAt(0).toLowerCase() + s.slice(1).replace(/\.$
 
 const PHASES: [string, string][] = [['freeze', 'Seal the answers'], ['describe', 'Describe what is public'], ['language', 'State the events'], ['items', 'Build the questions']]
 
+type Writers = Record<string, { problem: string | null; usd: number | null; cap: number | null }>
+
+/** Which writers can build questions now. One whose questions were already reviewed would build the same ones,
+ *  so after a review only a different writer is offered. */
+function useWriters(on: boolean, project: Project | null, job: Ctx['job'], health: Ctx['health']) {
+  const { data: writers, error, retry } = useLoad<Writers>(on && project ? `/projects/${project.id}/writers` : null, `${project?.state}:${job?.status}:${Object.keys(project?.reviews ?? {}).length}`)
+  const live = health.providers.filter((x) => x.available)
+  const reviewed = Object.values(project?.reviews ?? {}).some((r) => r.status === 'decided')
+  // TraceForge's own wording is usable until its questions were reviewed; a model, once the server has checked it fits
+  const usable = (id: string) => id === 'template' ? (writers ? !writers.template?.problem : !reviewed) : Boolean(writers?.[id]) && !writers?.[id]?.problem && live.find((x) => x.id === id)?.left !== 0
+  const none = Boolean(writers) && !usable('template') && !live.some((x) => usable(x.id))
+  const why = [
+    ...(writers?.template?.problem ? ['TraceForge’s own wording would build the same questions again.'] : []),
+    ...new Set(live.map((x) => writers?.[x.id]?.problem ?? (x.left === 0 ? `${x.label} has no runs left today.` : null)).filter((x): x is string => Boolean(x))),
+    ...(live.length ? [] : ['No model is set up on this server.']),
+  ].join(' ')
+  return { writers, live, usable, none, why, error, retry }
+}
+
 export function BuildStep({ project, health, job, past, by, setBy, run, busy, accept, go, ahead }: Ctx) {
-  const [writer, setWriter] = useState('template')
+  const [chosen, setWriter] = useState<string | null>(null)
   const [consent, setConsent] = useState(false)
   const { data: items } = useLoad<Items>(past && project?.items_id ? `/projects/${project.id}/items` : null, project?.items_id)
   const building = job?.kind === 'build' && job.status === 'running'
   const [confirm, setConfirm] = useState(false)
-  const { data: writers } = useLoad<Record<string, { problem: string | null; usd: number | null; cap: number | null }>>(!past && project && !building ? `/projects/${project.id}/writers` : null, `${project?.state}:${job?.status}`)
-  const blocked = writer !== 'template' && Boolean(writers?.[writer]?.problem)
+  const { writers, live, usable, none, error: unchecked, retry: checkAgain } = useWriters(!past && !building, project, job, health)
+  const writer = chosen ?? (usable('template') ? 'template' : live.find((x) => usable(x.id))?.id ?? 'template')
+  const blocked = !usable(writer)
   if (!project) return null
   if (past) {
     if (!items) return <Thinking about="items" />
@@ -528,21 +548,23 @@ export function BuildStep({ project, health, job, past, by, setBy, run, busy, ac
   return (
     <>
       {isBuild && job.status !== 'done' && <Banner tone={job.status === 'failed' ? 'problem' : 'note'} title={job.status === 'failed' ? 'The build did not finish' : 'Build stopped'} lines={[job.error ?? '', job.error?.includes('limit on this dataset') ? 'Choose another writer to go on.' : 'What was finished is kept, so you can continue.']} />}
+      {unchecked.length > 0 && <Failed lines={unchecked} retry={checkAgain} />}
       <div className="choices" role="radiogroup" aria-label="Who describes the data">
-        <Choice on={writer === 'template'} pick={() => setWriter('template')} title="TraceForge’s own wording" note="Plain sentences from the record. No model is called." tag="Any size" />
-        {health.providers.filter((x) => x.available).map((x) => {
+        <Choice on={!none && writer === 'template'} disabled={!usable('template')} pick={() => setWriter('template')} title="TraceForge’s own wording" note={writers?.template?.problem ?? 'Plain sentences from the record. No model is called.'} tag={usable('template') ? 'Any size' : undefined} />
+        {live.map((x) => {
           const w = writers?.[x.id]
           return <Choice key={x.id} on={writer === x.id} disabled={!w || Boolean(w.problem) || x.left === 0} pick={() => { setWriter(x.id); setConsent(false) }} title={x.label}
             note={!w ? 'Checking whether it fits.' : w.problem ?? `Live, on ${x.host}.${w.usd ? ` About $${Math.max(0.01, w.usd).toFixed(2)}.` : ''}`} tag={w && !w.problem && x.left !== null ? `${x.left} left today` : undefined} />
         })}
       </div>
       {remote && p && <Tick checked={consent} onChange={setConsent}><strong>I agree to send the public part of every record to {p.host}.</strong> Sealed answers are never sent.</Tick>}
+      {none ? <p className="quiet">No writer can build different questions here now. Each one above says why.</p> : <>
       {!by.trim() && <NameField by={by} setBy={setBy} />}
       <Actions><Button busy={busy} disabled={!by.trim() || blocked || (remote && !consent)} icon={<Lock aria-hidden="true" />} onClick={async () => {
         if (paidAdmin) { setConfirm(true); return }  // the admin's own paid build: the estimate first
         const r = await run(() => api<Project>(`/projects/${project.id}/build`, { by, writer, consent }))
         if (r) accept(r)
-      }}>Seal and build</Button></Actions>
+      }}>Seal and build</Button></Actions></>}
       {paidAdmin && est && (
         <Dialog open={confirm} title="Start a paid build?" onClose={() => setConfirm(false)} actions={<>
           <Button kind="quiet" onClick={() => setConfirm(false)}>Cancel</Button>
@@ -631,7 +653,8 @@ export function Gate3Step(ctx: Ctx) {
   const { project, health, past, by, setBy, run, busy, accept, go, ahead, refresh } = ctx
   const openId = project?.open_review ?? null
   const route = openId ? project?.reviews?.[openId]?.route : null
-  const decided = Object.values(project?.reviews ?? {}).filter((r) => r.status === 'decided').length
+  // the newest item set's decision: after a rebuild, the new questions are reviewed afresh
+  const decided = Object.entries(project?.reviews ?? {}).filter(([, r]) => r.status === 'decided' && r.current).map(([k]) => k).at(-1) ?? null
   const { data: packet, error, retry } = useLoad<Packet>(openId && route === 'self-attested' ? `/projects/${project!.id}/review` : null, openId)
   const { data: decision } = useLoad<Decision | null>(!openId && decided ? `/projects/${project!.id}/decision` : null, decided)
   const { data: items } = useLoad<Items>(!openId && !decided && project?.items_id ? `/projects/${project.id}/items` : null, project?.items_id)
@@ -656,7 +679,8 @@ export function Gate3Step(ctx: Ctx) {
         <DecisionCard d={decision} />
         {past ? <Actions><Button onClick={() => go(99)} icon={<ArrowRight aria-hidden="true" />}>{ahead}</Button></Actions>
           : project.state === 'needs_revision' ? <Actions><Button busy={busy} disabled={!by.trim()} onClick={async () => { const p = await run(() => api<Project>(`/projects/${project.id}/reopen`, { by })); if (p) accept(p) }}>Reopen the reading</Button></Actions>
-          : <><h2 className="or">Build new questions with another writer</h2><BuildStep {...ctx} past={false} /></>}
+          : decision.families.some((f) => f.outcome === 'regenerate') ? <><h2 className="or">Build new questions with another writer</h2><BuildStep {...ctx} past={false} /></>
+          : <Banner tone="note" title="No type can be rebuilt again" lines={['Each one failed again after its one rebuild, so there is nothing to package.']} />}
       </>
     )
   }
@@ -755,21 +779,54 @@ function Withdraw({ open, close, ctx }: { open: boolean; close: () => void; ctx:
 
 /* ------------------------------------------------------------------ 8. package */
 
-export function PackageStep({ project, job, by, setBy, run, busy, accept }: Ctx) {
-  const made = Object.keys(project?.packages ?? {}).length
+const list = (fs: { family: string }[]) => fs.map((f) => FAMILIES[f.family as keyof typeof FAMILIES].name).join(', ')
+
+/** What a rebuild does, said before one is started. */
+function RebuildNote({ again, made }: { again: string; made: boolean }) {
+  return <Banner tone="note" lines={[
+    `A rebuild makes a new set of questions for every approved type, not only ${again}. The new set is reviewed again in full, so a type that passed this time can fail next time.`,
+    'The package is always made from the newest set and its review. A type that fails again after its rebuild is left out.',
+    ...(made ? ['After a rebuild this page shows only the new set’s package, so download this one first if you want to keep it.'] : []),
+  ]} />
+}
+
+export function PackageStep(ctx: Ctx) {
+  const { project, job, by, setBy, run, busy, accept } = ctx
+  // only a package of the newest questions is theirs; one from an earlier set is kept on record only
+  const made = Object.entries(project?.packages ?? {}).filter(([, k]) => k.current).map(([k]) => k).at(-1) ?? null
   const { data: info, error, retry } = useLoad<PackageInfo>(made ? `/projects/${project!.id}/package` : null, made)
-  const { data: decision } = useLoad<Decision | null>(project ? `/projects/${project.id}/decision` : null, made)
+  const { data: decision } = useLoad<Decision | null>(project ? `/projects/${project.id}/decision` : null, `${made}:${project?.items_id}`)
+  const rebuildFailed = job?.kind === 'build' && (job.status === 'failed' || job.status === 'stopped')
+  const [next, setNext] = useState<'package' | 'rebuild'>(rebuildFailed ? 'rebuild' : 'package')
   const [sheet, setSheet] = useState(false)
+  const { none, why } = useWriters(Boolean(decision?.families.some((f) => f.outcome === 'regenerate')), project, job, ctx.health)
   if (!project) return null
   const isPack = job?.kind === 'package'
   if (isPack && job.status === 'running') return <Thinking about="package" elapsed={job.elapsed} />
+  // types sent for a rebuild may get one more chance; a type already left out may not
+  const again = decision?.families.filter((f) => f.outcome === 'regenerate') ?? []
+  const kept = decision?.families.filter((f) => f.outcome === 'passed') ?? []
+  const out = decision?.families.filter((f) => f.outcome !== 'passed') ?? []
+  const rebuild = <BuildStep {...ctx} past={false} />
   if (!made)
     return (
       <>
         {isPack && job.status === 'failed' && <Banner tone="problem" title="The package was not made" lines={[job.error ?? '']} />}
         {decision && <DecisionCard d={decision} />}
-        {!by.trim() && <NameField by={by} setBy={setBy} />}
-        <Actions><Button busy={busy} disabled={!by.trim()} icon={<ArrowRight aria-hidden="true" />} onClick={async () => { const p = await run(() => api<Project>(`/projects/${project.id}/package`, { by })); if (p) accept(p) }}>Make the package</Button></Actions>
+        {again.length > 0 && (
+          <div className="choices" role="radiogroup" aria-label="What to do next">
+            <Choice group="next" on={next === 'package'} pick={() => setNext('package')} title="Make the package now"
+              note={`It holds ${list(kept)}. ${list(out)} ${out.length === 1 ? 'is' : 'are'} left out.`} />
+            <Choice group="next" on={next === 'rebuild' && !none} disabled={none} pick={() => setNext('rebuild')} title="Build new questions with another writer"
+              note={none ? why : `Another chance for ${list(again)}, then a new review.`} />
+          </div>
+        )}
+        {again.length > 0 && next === 'rebuild' && !none ? <><RebuildNote again={list(again)} made={false} />{rebuild}</> : (
+          <>
+            {!by.trim() && <NameField by={by} setBy={setBy} />}
+            <Actions><Button busy={busy} disabled={!by.trim()} icon={<ArrowRight aria-hidden="true" />} onClick={async () => { const p = await run(() => api<Project>(`/projects/${project.id}/package`, { by })); if (p) accept(p) }}>Make the package</Button></Actions>
+          </>
+        )}
       </>
     )
   if (error.length) return <Failed lines={error} retry={retry} />
@@ -795,6 +852,7 @@ export function PackageStep({ project, job, by, setBy, run, busy, accept }: Ctx)
       </div>
       {decision && <More label="The decision"><DecisionCard d={decision} /></More>}
       <Actions><Button kind="quiet" icon={<Page aria-hidden="true" />} onClick={() => setSheet(true)}>Read the datasheet</Button></Actions>
+      {again.length > 0 && <More label={`Build new questions with another writer, for ${list(again)}`} open={rebuildFailed}>{none ? <p className="quiet">{why}</p> : <><RebuildNote again={list(again)} made />{rebuild}</>}</More>}
       <Dialog wide open={sheet} title="Datasheet" onClose={() => setSheet(false)}><pre className="datasheet">{info.datasheet}</pre></Dialog>
     </>
   )

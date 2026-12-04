@@ -20,8 +20,9 @@ export type Project = {
   attempt?: number; review_digest?: string; mapping_digest?: string
   history?: { at: string; kind: string; by: string | null; code: string | null }[]
   items_id?: string | null; open_review?: string | null
-  reviews?: Record<string, { route: string; status: string; outcome: string | null; families: Record<string, string> }>
-  packages?: Record<string, { status: string; items: number }>
+  /** current: of the newest item set as it stands; an earlier set's review or package is kept on record only */
+  reviews?: Record<string, { route: string; status: string; outcome: string | null; families: Record<string, string>; item_set: string; current: boolean }>
+  packages?: Record<string, { status: string; items: number; item_set: string; current: boolean }>
 }
 export type JobEvent = {
   n: number; t: number; kind: 'thinking' | 'step' | 'result' | 'phase' | 'call'

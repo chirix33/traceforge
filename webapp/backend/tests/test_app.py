@@ -100,6 +100,38 @@ def test_whole_flow(client, sid):
         assert str(config.DATA) not in body and "aashraf" not in body and json.dumps(str(config.DATA))[1:-1] not in body
 
 
+def test_mixed_result_offers_a_rebuild_with_another_writer_only(client):
+    c = client
+    pid = sample(c, "simphysqa-spq02-pairs")
+    _, rep = to_gate2(c, pid, correct=True)
+    approve(c, pid, rep)
+    first = c.get(f"/api/projects/{pid}").json()["items_id"]
+    assert c.get(f"/api/projects/{pid}/writers").json()["template"]["problem"] is None
+    assert c.post(f"/api/projects/{pid}/review", json={"route": "self", "per_family": 1, **B}).status_code == 200
+    packet = c.get(f"/api/projects/{pid}/review").json()
+    failed = packet["items"][0]["family"]
+    body = judge(packet, attest=True)
+    for j, item in zip(body["judgments"], packet["items"]):
+        if item["family"] == failed:
+            j.update(judgment="material_error", categories=["reference_error"], note="the reference answer is wrong")
+    r = c.post(f"/api/projects/{pid}/gate3", json=body)
+    assert r.status_code == 200, r.text
+    d = r.json()["decision"]
+    assert d["outcome"] == "packageable" and {f["family"]: f["outcome"] for f in d["families"]}[failed] == "regenerate"
+    p = r.json()
+    rev = next(v for v in p["reviews"].values() if v["status"] == "decided")
+    assert rev["current"] and rev["item_set"] == first
+    # the same wording would build the same questions, which cannot be reviewed twice
+    assert c.get(f"/api/projects/{pid}/writers").json()["template"]["problem"]
+    r = c.post(f"/api/projects/{pid}/build", json={"writer": "template", **B})
+    assert r.status_code == 409 and "already reviewed" in r.text
+    assert c.post(f"/api/projects/{pid}/package", json=B).status_code == 200
+    wait(c, pid)
+    p = c.get(f"/api/projects/{pid}").json()
+    assert [k["current"] for k in p["packages"].values()] == [True]
+    assert c.get(f"/api/projects/{pid}/decision").json()["outcome"] == "packageable"
+
+
 def test_designated_review_needs_token_and_isolation(client):
     c = client
     pid = sample(c, "simphysqa-spq02-pairs")

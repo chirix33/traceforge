@@ -50,8 +50,11 @@ function stepOf(p: Project | null, job: JobView): number {
     case 'awaiting_review': return 6
     default: {
       if (!p.items_id) return 5
-      const decided = Object.values(p.reviews ?? {}).some((r) => r.status === 'decided' && r.outcome === 'packageable')
-      return decided ? 7 : Object.keys(p.packages ?? {}).length && !p.open_review ? 7 : 6
+      // only the newest item set counts: after a rebuild its questions go to Gate 3 again
+      const decided = Object.values(p.reviews ?? {}).find((r) => r.status === 'decided' && r.current)
+      if (decided?.outcome === 'packageable') return job?.kind === 'build' && job.status === 'running' ? 5 : 7
+      if (decided) return 6
+      return Object.values(p.packages ?? {}).some((k) => k.current) && !p.open_review ? 7 : 6
     }
   }
 }
