@@ -36,6 +36,8 @@ const STEPS: { key: string; title: string; short: string; line: string; icon: Ic
   { key: 'package', title: 'Your package', short: 'Package', line: 'Questions, sealed answers and every receipt.', icon: BoxIso, body: PackageStep },
 ]
 
+const READING = STEPS.findIndex((s) => s.key === 'reading')
+
 /** Where the project stands, from the run's own state. */
 function stepOf(p: Project | null, job: JobView): number {
   if (!p) return 0
@@ -165,7 +167,13 @@ export function Workflow() {
 
   const current = loading ? 0 : stepOf(project, job)
   const at = viewing !== null && viewing < current ? viewing : current
-  const go = (i: number) => { setProblems([]); setViewing(i >= current ? null : i) }
+  // once the reading is done, going back to it (or before it) means reading again, so ask first
+  const rereads = (i: number) => i <= READING && current > READING && Boolean(project?.reading)
+  const go = (i: number) => {
+    setProblems([])
+    if (rereads(i)) { if (!running) setAsk('restart'); return }
+    setViewing(i >= current ? null : i)
+  }
 
   const before = useRef(at)
   useEffect(() => {
@@ -202,7 +210,7 @@ export function Workflow() {
         <ol>
           {STEPS.map((s, i) => (
             <li key={s.key} className={i < current ? 'is-done' : i === current ? 'is-now' : ''}>
-              <button type="button" disabled={i > current} aria-current={i === at ? 'step' : undefined} aria-label={s.short} onClick={() => go(i)}>
+              <button type="button" disabled={i > current || (running && rereads(i))} aria-current={i === at ? 'step' : undefined} aria-label={s.short} onClick={() => go(i)}>
                 <i aria-hidden="true">{i < current ? <Check /> : null}</i><span>{s.short}</span>
               </button>
             </li>

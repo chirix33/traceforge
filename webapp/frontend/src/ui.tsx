@@ -106,8 +106,9 @@ export function Dialog({ open, title, onClose, children, actions, wide, classNam
     if (open && !d.open) d.showModal()
     if (!open && d.open) d.close()
   }, [open])
+  // the close event arrives late: if the dialog was opened again meanwhile, it must stay open
   return (
-    <dialog ref={ref} className={`dialog ${wide ? 'dialog-wide' : ''} ${className}`} aria-labelledby={id} onClose={onClose} onClick={(e) => e.target === ref.current && onClose()}>
+    <dialog ref={ref} className={`dialog ${wide ? 'dialog-wide' : ''} ${className}`} aria-labelledby={id} onClose={() => { if (!ref.current?.open) onClose() }} onClick={(e) => e.target === ref.current && onClose()}>
       <div className="dialog-in">
         <header><h2 id={id}>{title}</h2><button type="button" className="icon-btn" onClick={onClose} aria-label="Close"><Xmark /></button></header>
         <div className="dialog-body">{open && children}</div>

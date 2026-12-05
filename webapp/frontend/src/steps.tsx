@@ -155,6 +155,7 @@ export function DatasetStep({ project, health, past, run, busy, accept, go, ahea
 /* ------------------------------------------------------------------ 2. model and consent */
 
 export function ModelStep({ project, health, past, by, setBy, run, busy, accept, go, ahead }: Ctx) {
+  const nav = useNavigate()
   const canReplay = Boolean(project?.sample)
   const live = health.providers.filter((p) => p.available)
   const [choice, setChoice] = useState<string>(canReplay ? 'replay' : live[0]?.id ?? '')
@@ -213,7 +214,7 @@ export function ModelStep({ project, health, past, by, setBy, run, busy, accept,
       <NameField by={by} setBy={setBy} />
       {none && <Banner tone="caution" lines={['You have used today’s live runs for this model.']} />}
       <Actions>
-        <Button kind="quiet" onClick={() => go(0)}>Back</Button>
+        <Button kind="quiet" onClick={() => nav('/start')}>Back</Button>
         <Button
           busy={busy}
           disabled={!by.trim() || !choice || (choice !== 'replay' && (!p?.available || none || (remote && !consent)))}
